@@ -2,7 +2,7 @@ People use different languages but there is something everyone has in common. Ev
 
 ## Python
 
-So, your favorite pet is a snake? Check out Serhiy Oplakanets' [Mockito-Python's Google Code](http://code.google.com/p/mockito-python/) site.
+So, your favorite pet is a snake?  Check out herr kaste's [mockito-python repository on GitHub](https://github.com/kaste/mockito-python).  If you like history, see the old 2010 archive of Serhiy Oplakanets' [Mockito-Python's Google Code](http://code.google.com/p/mockito-python/) site.
 
 ## Flex 
 
