@@ -16,7 +16,7 @@ found valid cases for them. It's OSS after all, isn't it?
 
 #### What are the limitations of Mockito 
 
-* Needs java 1.5+
+* Needs Java 6+ (versions 1.x support Java 5+)
 * Cannot mock final classes
 * Cannot mock static methods 
 * Cannot mock final methods - their real behavior is executed without any exception. Mockito cannot warn you about mocking final methods so be vigilant.
