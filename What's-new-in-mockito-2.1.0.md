@@ -1,4 +1,4 @@
-# Mockito 2.0 / 2.1
+# Mockito 2.1.0
 
 Mockito has not been at rest for past years, thanks to the Java community that helped the craft in this version.
 
