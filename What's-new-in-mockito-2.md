@@ -84,6 +84,7 @@ For more look at the list of [closed issues](https://github.com/mockito/mockito/
   BDDMockito.given(mock.invocation()).willThrow(Throwable...) // mockito 2.x
   ```
 
+* `MockMaker` now declares a new method `isTypeMockable(Class<?>)` which must be implemented
 * Various internal changes that may impact library developers
 
   * Package change
