@@ -26,7 +26,8 @@ Mockito has not been at rest for past years, thanks to the Java community that h
     assertThat(dm.default_contract()).isEqualTo(3);
     ```
 
-  * to return default values for `Optional` and `Stream`, respectively `java.util.Optional.empty()` and `java.util.stream.Stream.empty()` when using 
+  * to return default values for `Optional` and `Stream`, respectively `java.util.Optional.empty()` and `java.util.stream.Stream.empty()`.
+
 * Mockito JUnit runner and rule can now detect unused stubs. It is possible to revert this behaviour.
   
   ```java
@@ -51,7 +52,7 @@ Mockito has not been at rest for past years, thanks to the Java community that h
 * Improved generics signatures in several places. That should come handy for matchers especially. These methods are more Java 8 friendly. However note that some matcher that helped with generics for Java prior version 8 are now deprecated and will be removed in Mockito 3.
 * Better support of generic types in deep stubs
 
-  **Reminder :** deeps stubs may signal that a developer is breaking the Law of Demeter)
+  > **Reminder :** deeps stubs may signal that a developer is breaking the Law of Demeter)
 
 * Mockito can spy abstract classes (with no argument constructor)
 * Various improvements from mock injection, to variable printing, code cleanup
@@ -60,7 +61,7 @@ Mockito has not been at rest for past years, thanks to the Java community that h
   * Introducing `Answers.RETURNS_SELF`, which should be useful to mock builders
   * Java 8 friendly answers `AdditionalAnswers.answer(arg1 -> arg1.toString())`
 
-  For more explore `Mockito` and especially `AdditionalAnswers`
+  Explore `Mockito` and especially `AdditionalAnswers` to find out the change.
 
 * Improved `BDDMockito` API. Better mirror the Mockito stubbing API (when/then) and augment the BDD API as well :
   
@@ -76,7 +77,7 @@ Mockito has not been at rest for past years, thanks to the Java community that h
 
 * Mockito Continuous Integration and Deployment improvements
 
-For more look at the list of [closed issues](https://github.com/mockito/mockito/issues?q=milestone%3A2.0+is%3Aclosed) on GH.
+For more, take a look at the list of [closed issues](https://github.com/mockito/mockito/issues?q=milestone%3A2.0+is%3Aclosed) on GH.
 
 
 ## Breaking changes with 1.x
@@ -126,7 +127,7 @@ For more look at the list of [closed issues](https://github.com/mockito/mockito/
   * Package change
   * Some classes are now static
 
-For more look at the list of [incompatible changes](https://github.com/mockito/mockito/issues?utf8=%E2%9C%93&q=label%3A%221.*%20incompatible%22%20) on GH.
+For more, take a look at the list of [incompatible changes](https://github.com/mockito/mockito/issues?utf8=%E2%9C%93&q=label%3A%221.*%20incompatible%22%20) on GH.
 
 ## Under the hood
 
