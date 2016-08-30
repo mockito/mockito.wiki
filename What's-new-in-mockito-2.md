@@ -7,8 +7,8 @@ Mockito has not been at rest for past years, thanks to the Java community that h
 * Changed the mock maker engine from CGLIB to [ByteBuddy](http://bytebuddy.net)
 * Mockito do not depend on Hamcrest anymore, this way mockito can't block any upgrade of Hamcrest.
 * Java 8 support. While Mockito is compiled against Java 6, it can detect Java 8 runtime and allow
-  * to mock defender method
-  * to provide default values for `Optional` and `Stream`, respectively `java.util.Optional.empty()` and `java.util.stream.Stream.empty()`
+  * the mocking of interface default method
+  * to return default values for `Optional` and `Stream`, respectively `java.util.Optional.empty()` and `java.util.stream.Stream.empty()`
 * Mockito JUnit runner and rule can now detect unused stubs. It is possible to revert this behaviour.
   
   ```java
