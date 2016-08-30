@@ -12,16 +12,17 @@ Mockito has not been at rest for past years, thanks to the Java community that h
     ```java
     interface DM {
         int contract();
-        default int default_contract() {
-            return i() + 1;
-        }
+        default int default_contract() { return i() + 1; }
     }
     ```
 
     ```java
     DM dm = mock(DM.class);
     given(dm.contract()).willReturn(2);
-    given(dm.default_contract()).willCallRealMethod(); // necessary otherwise default method is stubbed
+
+    // necessary otherwise default method is stubbed
+    given(dm.default_contract()).willCallRealMethod();
+
     assertThat(dm.default_contract()).isEqualTo(3);
     ```
 
