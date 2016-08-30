@@ -5,8 +5,8 @@ Mockito has not been at rest for past years, thanks to the Java community that h
 ## Improvements
 
 * Changed the mock maker engine from CGLIB to [ByteBuddy](http://bytebuddy.net)
-* Mockito do not depend on Hamcrest anymore, this way mockito can't block any upgrade of Hamcrest.
-* Java 8 support. While Mockito is compiled against Java 6, it can detect Java 8 runtime and allows
+* Mockito do not depend on Hamcrest anymore, this way mockito can't block any user upgrade of Hamcrest.
+* *Java 8* support. While Mockito is compiled against Java 6, it can detect Java 8 runtime and allows
   * to mock an interface with a default method
 
     ```java
@@ -61,6 +61,12 @@ Mockito has not been at rest for past years, thanks to the Java community that h
 
   For more explore `Mockito` and especially `AdditionalAnswers`
 
+* Improved `BDDMockito` API. Better mirror the Mockito stubbing API (when/then) and augment the BDD API as well :
+  
+  ```java
+  BDDMockito.then(mock).should(inOrder).doSomething()
+  ```
+
 * Added the possibility to access the mock creation settings via 
   
   ```java
@@ -109,6 +115,11 @@ For more look at the list of [closed issues](https://github.com/mockito/mockito/
   ```
 
 * `MockMaker` now declares a new method `isTypeMockable(Class<?>)` which must be implemented
+* Deprecated symbols in 1.x have been removed, like
+
+  * `MockitoAnnotations.Mock`
+  * Other internal classes that were previously public like : `org.mockito.internal.stubbing.defaultanswers.Answers`
+
 * Various internal changes that may impact library developers
 
   * Package change
