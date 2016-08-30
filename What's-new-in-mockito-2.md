@@ -50,8 +50,8 @@ For more look at the list of [closed issues](https://github.com/mockito/mockito/
 
 ## Breaking changes with 1.x
 
-* Mockito don't produce the `mockito-all` artifact, this one was primarily aimed at ant users, and contained other dependencies. The felt it was time to move on and remove such artifacts as they cause problems in dependency management system like maven or gradle.
-* `Mockito` class do not inherit from `Matchers` class anymore instead it inherits from `ArgumentMatchers` and `Matchers` which is deprecated now inherits `ArgumentMatchers` as well.
+* Mockito don't produce the `mockito-all` artifact, this one was primarily aimed at ant users, and contained other dependencies. We felt it was time to move on and remove such artifacts as they cause problems in dependency management system like maven or gradle.
+* The `Mockito` class does not inherit from `Matchers` class anymore. Instead it inherits from `ArgumentMatchers` and `Matchers` which is deprecated as it now inherits from `ArgumentMatchers` as well.
 * `Matchers.argThat` method family had a direct dependency on hamcrest, in order to allow matchers to work without Hamcrest we had to move these API to `MockitoHamcrest`. The change is simply
 
   change 
@@ -84,7 +84,6 @@ For more look at the list of [closed issues](https://github.com/mockito/mockito/
   BDDMockito.given(mock.invocation()).willThrow(Throwable...) // mockito 2.x
   ```
 
-* `MockMaker` now declares a new method `isTypeMockable(Class<?>)`
 * Various internal changes that may impact library developers
 
   * Package change
@@ -94,16 +93,16 @@ For more look at the list of [incompatible changes](https://github.com/mockito/m
 
 ## Under the hood
 
-Mockito switched from CGLIB to the great ByteBuddy to make mocks. This change allows mockito to make better mocks (like copying the annotations of the mocked type). Globally switching to ByteBuddy fixed a number of issues we couldn't fix with CGLIB and improved mocks.
+Mockito switched from CGLIB to the great library ByteBuddy to make mocks. This change allows Mockito to make better mocks (like copying the annotations of the mocked type). Globally switching to ByteBuddy fixed a number of issues we couldn't fix with CGLIB and improved mocks.
 
-If you don't know the project go to [project's repository](https://github.com/raphw/byte-buddy), it has been coded by Rafael Winterhalter. He does spent a lot of time making byte-code manipulations easier. Thanks Rafael.
+If you don't know the project go to [the project's repository](https://github.com/raphw/byte-buddy. It has been coded by Rafael Winterhalter, one of the core Mockito developers. He does spent a lot of time making byte-code manipulations easier. Thanks Rafael.
 
 
 ## Project activities
 
 Tim Van Der Lippe set up a waffle, which is a board that connects to the GitHub issues / pull requests APIs and as such allows to track and organize activities on the project.
 
-The page should be available here : https://waffle.io/mockito/mockito
+The page is available here : https://waffle.io/mockito/mockito
 
 ## Team changes
 
