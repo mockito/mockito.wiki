@@ -12,16 +12,22 @@ Mockito has not been at rest for past years, thanks to the Java community that h
 * Mockito JUnit runner and rule can now detect unused stubs. It is possible to revert this behaviour.
   
   ```java
-  @RunWith(MockitoJUnitRunner.class) // detect unused stubs
-  @RunWith(MockitoJUnitRunner.Silent.class) // don't warn user about misusage, old behaviour
+  // detect unused stubs
+  @RunWith(MockitoJUnitRunner.class)
+
+  // don't warn user about misusage, old behaviour
+  @RunWith(MockitoJUnitRunner.Silent.class)
   ```
 
   or with the rule
 
   ```java
-  @Rule public MockitoRule mrule = MockitoJUnit.rule(); // detect unused stubs
+  // detect unused stubs
+  @Rule public MockitoRule mrule = MockitoJUnit.rule();
+
+  // don't warn user about misusage, old behaviour
   @Rule public MockitoRule mrule = MockitoJUnit.rule()
-                                               .silent(); // don't warn user about misusage, old behaviour
+                                               .silent();
   ```
 
 * Improved generics signatures in several places. That should come handy for matchers especially. These methods are more Java 8 friendly. However note that some matcher that helped with generics for Java prior version 8 are now deprecated and will be removed in Mockito 3.
