@@ -75,6 +75,26 @@ Mockito has not been at rest for past years, thanks to the Java community that h
   Mockito.mockingDetails(mock).getMockCreationSettings()
   ```
 
+* A bit more friendliness with **JUnit 5**. The JUnit team developed a JUnit 5 extension, that allows to inject mocks in the test via method parameters : 
+
+  ```java
+  @ExtendWith(MockitoExtension.class)
+  class MockitoExtensionInBaseClassTest {
+
+    @Mock private NumberGenerator numberGenerator;
+    @BeforeEach void set_stubs(@Mock MyType myType, TestInfo testInfo) {
+        // do some stubs
+    }
+
+    @Test
+    void firstTestWithInjectedMock(@Mock MyType myType) {
+        // play with mock
+    }
+  }
+  ```
+
+  The extension repository is [here](https://github.com/junit-team/junit5-samples/tree/master/junit5-mockito-extension) and is **not managed by the mockito team**.
+
 * Mockito Continuous Integration and Deployment improvements
 
 For more, take a look at the list of [closed issues](https://github.com/mockito/mockito/issues?q=milestone%3A2.0+is%3Aclosed) on GH.
