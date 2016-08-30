@@ -35,6 +35,7 @@ Mockito has not been at rest for past years, thanks to the Java community that h
 
   **Reminder :** deeps stubs may signal that a developer is breaking the Law of Demeter)
 
+* Mockito can spy abstract classes (with no argument constructor)
 * Various improvements from mock injection, to variable printing, code cleanup
 * Added the possibility to access the mock creation settings via 
   
