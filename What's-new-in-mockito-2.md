@@ -4,21 +4,93 @@ Mockito has not been at rest for past years, thanks to the Java community that h
 
 ## Improvements
 
-TODO
-Currently look at the issue / pull request tracker.
-https://github.com/mockito/mockito/issues?q=milestone%3A2.0+is%3Aclosed
+* Changed the mock maker engine from CGLIB to [ByteBuddy](http://bytebuddy.net)
+* Mockito do not depend on Hamcrest anymore, this way mockito can't block any upgrade of Hamcrest.
+* Java 8 support. While Mockito is compiled against Java 6, it can detect Java 8 runtime and allow
+  * to mock defender method
+  * to provide default values for `Optional` and `Stream`, respectively `java.util.Optional.empty()` and `java.util.stream.Stream.empty()`
+* Mockito JUnit runner and rule can now detect unused stubs. It is possible to revert this behaviour.
+  
+  ```java
+  @RunWith(MockitoJUnitRunner.class) // detect unused stubs
+  @RunWith(MockitoJUnitRunner.Silent.class) // don't warn user about misusage, old behaviour
+  ```
+
+  or with the rule
+
+  ```java
+  @Rule public MockitoRule mrule = MockitoJUnit.rule(); // detect unused stubs
+  @Rule public MockitoRule mrule = MockitoJUnit.rule()
+                                               .silent(); // don't warn user about misusage, old behaviour
+  ```
+
+* Improved generics signatures in several places. That should come handy for matchers especially. These methods are more Java 8 friendly. However note that some matcher that helped with generics for Java prior version 8 are now deprecated and will be removed in Mockito 3.
+* Better support of generic types in deep stubs
+
+  **Reminder :** deeps stubs may signal that a developer is breaking the Law of Demeter)
+
+* Various improvements from mock injection, to variable printing, code cleanup
+* Added the possibility to access the mock creation settings via 
+  
+  ```java
+  Mockito.mockingDetails(mock).getMockCreationSettings()
+  ```
+
+* Mockito Continuous Integration and Deployment improvements
+
+For more look at the list of [closed issues](https://github.com/mockito/mockito/issues?q=milestone%3A2.0+is%3Aclosed) on GH.
+
 
 ## Breaking changes with 1.x
 
-TODO
-Currently look at the issue / pull request tracker.
-https://github.com/mockito/mockito/issues?utf8=%E2%9C%93&q=label%3A%221.*%20incompatible%22%20
+* Mockito don't produce the `mockito-all` artifact, this one was primarily aimed at ant users, and contained other dependencies. The felt it was time to move on and remove such artifacts as they cause problems in dependency management system like maven or gradle.
+* `Mockito` class do not inherit from `Matchers` class anymore instead it inherits from `ArgumentMatchers` and `Matchers` which is deprecated now inherits `ArgumentMatchers` as well.
+* `Matchers.argThat` method family had a direct dependency on hamcrest, in order to allow matchers to work without Hamcrest we had to move these API to `MockitoHamcrest`. The change is simply
+
+  change 
+
+  ```java
+  Matchers.argThat()
+  Matchers.charThat()
+  ```
+
+  to 
+
+  ```java
+  MockitoHamcrest.argThat()
+  MockitoHamcrest.charThat()
+  ```
+
+* Some matchers don't have the same behaviour
+
+  * `<T> T any()` will matches anything including `null`
+  * `T anyT()` / `<T> any(Class<T>)` are aliases of `<T> isA(T)`, will matches **non-null** object of given type. e.g. : 
+    * `int anyInt()` won't match `null` (for `Integer`s) anymore
+    * `<T> List<T> anyListOf(Class<T>)` will match **non-null** `List`
+
+  Collection type matching are shallow, it means matchers won't verify the type of contained elements, instead it relies on the compiler to warn users on generic misuses.
+
+* Some public APIs have been tweaked with varargs, this shouldn't affect a lot of user. However for library developers that rely on binary compatibility there maybe some work on their side.
+
+  ```java
+  BDDMockito.given(mock.invocation()).willThrow(Throwable) // mockito 1.x
+  BDDMockito.given(mock.invocation()).willThrow(Throwable...) // mockito 2.x
+  ```
+
+* `MockMaker` now declares a new method `isTypeMockable(Class<?>)`
+* Various internal changes that may impact library developers
+
+  * Package change
+  * Some classes are now static
+
+For more look at the list of [incompatible changes](https://github.com/mockito/mockito/issues?utf8=%E2%9C%93&q=label%3A%221.*%20incompatible%22%20) on GH.
 
 ## Under the hood
 
 Mockito switched from CGLIB to the great ByteBuddy to make mocks. This change allows mockito to make better mocks (like copying the annotations of the mocked type). Globally switching to ByteBuddy fixed a number of issues we couldn't fix with CGLIB and improved mocks.
 
-If you don't know the project go to https://github.com/raphw/byte-buddy, it has been coded by Rafael Winterhalter. He does spent a lot of time making bytecode manipulations easier. Thanks Rafael.
+If you don't know the project go to [project's repository](https://github.com/raphw/byte-buddy), it has been coded by Rafael Winterhalter. He does spent a lot of time making byte-code manipulations easier. Thanks Rafael.
+
 
 ## Project activities
 
@@ -28,9 +100,17 @@ The page should be available here : https://waffle.io/mockito/mockito
 
 ## Team changes
 
-The team has changed quite a bit and four developers have joined the project:
+The team has changed quite a bit and four developers have joined the project :
 
 * Rafael Winterhalter
 * Tim Van Der Lippe
 * Marcin Grzejszczak
 * Marcin Zajączkowski
+
+## Special thanks
+
+Some contributors outside the team greatly helped the project and deserve a special mention, Thanks guys
+
+* Christian Schwarz for PR, reviews and code
+* Pascal Schumacher for PR, reviews and code
+* Éric Lefevre-Ardant for monitoring the mailing-list and answering questions
