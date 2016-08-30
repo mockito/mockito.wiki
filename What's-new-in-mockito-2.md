@@ -6,7 +6,7 @@ Mockito has not been at rest for past years, thanks to the Java community that h
 
 * Changed the mock maker engine from CGLIB to [ByteBuddy](http://bytebuddy.net)
 * Mockito do not depend on Hamcrest anymore, this way mockito can't block any user upgrade of Hamcrest.
-* *Java 8* support. While Mockito is compiled against Java 6, it can detect Java 8 runtime and allows
+* Preliminary **Java 8** support. While Mockito is compiled against Java 6, it can detect Java 8 runtime and allows
   * to mock an interface with a default method
 
     ```java
