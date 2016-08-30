@@ -6,9 +6,26 @@ Mockito has not been at rest for past years, thanks to the Java community that h
 
 * Changed the mock maker engine from CGLIB to [ByteBuddy](http://bytebuddy.net)
 * Mockito do not depend on Hamcrest anymore, this way mockito can't block any upgrade of Hamcrest.
-* Java 8 support. While Mockito is compiled against Java 6, it can detect Java 8 runtime and allow
-  * the mocking of interface default method
-  * to return default values for `Optional` and `Stream`, respectively `java.util.Optional.empty()` and `java.util.stream.Stream.empty()`
+* Java 8 support. While Mockito is compiled against Java 6, it can detect Java 8 runtime and allows
+  * to mock an interface with a default method
+
+    ```java
+    interface DM {
+        int contract();
+        default int default_contract() {
+            return i() + 1;
+        }
+    }
+    ```
+
+    ```java
+    DM dm = mock(DM.class);
+    given(dm.contract()).willReturn(2);
+    given(dm.default_contract()).willCallRealMethod(); // necessary otherwise default method is stubbed
+    assertThat(dm.default_contract()).isEqualTo(3);
+    ```
+
+  * to return default values for `Optional` and `Stream`, respectively `java.util.Optional.empty()` and `java.util.stream.Stream.empty()` when using 
 * Mockito JUnit runner and rule can now detect unused stubs. It is possible to revert this behaviour.
   
   ```java
@@ -37,6 +54,13 @@ Mockito has not been at rest for past years, thanks to the Java community that h
 
 * Mockito can spy abstract classes (with no argument constructor)
 * Various improvements from mock injection, to variable printing, code cleanup
+* More answers : 
+
+  * Introducing `Answers.RETURNS_SELF`, which should be useful to mock builders
+  * Java 8 friendly answers `AdditionalAnswers.answer(arg1 -> arg1.toString())`
+
+  For more explore `Mockito` and especially `AdditionalAnswers`
+
 * Added the possibility to access the mock creation settings via 
   
   ```java
