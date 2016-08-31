@@ -3,7 +3,7 @@
 ***
 
 * News
-  * [What's new in mockito 2](https://github.com/mockito/mockito/wiki/What's-new-in-Mockito-2)
+  * [[What's new in Mockito 2]]
   * [News](https://github.com/mockito/mockito/wiki/News)
 
 * Mocking
