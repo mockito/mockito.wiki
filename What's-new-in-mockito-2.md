@@ -1,6 +1,6 @@
 # Mockito 2.1.0
 
-Mockito has not been at rest for past years, thanks to the Java community that helped the craft in this version.
+Mockito has not been at rest for past years, thanks to the Java community that helped to craft this version.
 
 ## Improvements
 
@@ -129,7 +129,7 @@ For more, take a look at the list of [closed issues](https://github.com/mockito/
 
   Collection type matching are shallow, it means matchers won't verify the type of contained elements, instead it relies on the compiler to warn users on generic misuses.
 
-* Some public APIs have been tweaked with varargs, this shouldn't affect a lot of user. However for library developers that rely on binary compatibility there maybe some work on their side.
+* Some public APIs have been tweaked with varargs, this shouldn't affect a lot of user. However for library developers that rely on binary compatibility, it may require slight work.
 
   ```java
   BDDMockito.given(mock.invocation()).willThrow(Throwable) // mockito 1.x
