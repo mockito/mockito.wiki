@@ -32,19 +32,22 @@ Mockito is a mocking framework for unit tests in Java. It has been designed to b
 TrainSeats seats = mock(TrainSeats.class);
 
 // stubbing appears before the actual execution
-given(seats.book(Seat.near(WINDOW).in(FIRST_CLASS))).willReturn(BookingStatus.BOOKED);
+when(seats.book(Seat.near(WINDOW).in(FIRST_CLASS))).thenReturn(BOOKED);
 
 // the following prints "BOOKED"
 System.out.println(seats.book(Seat.near(WINDOW).in(FIRST_CLASS)));
 
-// the following prints "null" because book(Seat.near(AISLE).in(FIRST_CLASS))) was not stubbed
+// the following prints "null" because 
+// .book(Seat.near(AISLE).in(FIRST_CLASS))) was not stubbed
 System.out.println(seats.book(Seat.near(AISLE).in(FIRST_CLASS)));
 
-// the following verification passes because book(Seat.near(WINDOW).in(FIRST_CLASS)) has been invoked
-then(seats).should().book(Seat.near(WINDOW).in(FIRST_CLASS))
+// the following verification passes because 
+// .book(Seat.near(WINDOW).in(FIRST_CLASS)) has been invoked
+verify(seats).book(Seat.near(WINDOW).in(FIRST_CLASS))
 
-// the following verification fails because book(Seat.in(SECOND_CLASS)) has not been invoked
-then(seats).should().book(Seat.in(SECOND_CLASS))
+// the following verification fails because 
+// .book(Seat.in(SECOND_CLASS)) has not been invoked
+verify(seats).book(Seat.in(SECOND_CLASS))
 ```
 
 The BDD way :
@@ -54,18 +57,21 @@ The BDD way :
 TrainSeats seats = mock(TrainSeats.class);
 
 // stubbing appears before the actual execution
-given(seats.book(Seat.near(WINDOW).in(FIRST_CLASS))).willReturn(BookingStatus.BOOKED);
+given(seats.book(Seat.near(WINDOW).in(FIRST_CLASS))).willReturn(BOOKED);
 
 // the following prints "BOOKED"
 System.out.println(seats.book(Seat.near(WINDOW).in(FIRST_CLASS)));
 
-// the following prints "null" because book(Seat.near(AISLE).in(FIRST_CLASS))) was not stubbed
+// the following prints "null" because 
+// .book(Seat.near(AISLE).in(FIRST_CLASS))) was not stubbed
 System.out.println(seats.book(Seat.near(AISLE).in(FIRST_CLASS)));
 
-// the following verification passes because book(Seat.near(WINDOW).in(FIRST_CLASS)) has been invoked
+// the following verification passes because 
+// .book(Seat.near(WINDOW).in(FIRST_CLASS)) has been invoked
 then(seats).should().book(Seat.near(WINDOW).in(FIRST_CLASS))
 
-// the following verification fails because book(Seat.in(SECOND_CLASS)) has not been invoked
+// the following verification fails because 
+// .book(Seat.in(SECOND_CLASS)) has not been invoked
 then(seats).should().book(Seat.in(SECOND_CLASS))
 ```
 
