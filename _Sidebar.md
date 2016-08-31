@@ -24,7 +24,7 @@
 
 ***
 
-* https://github.com/mockito/mockito/wiki/Related-Projects
+* [Related projects](https://github.com/mockito/mockito/wiki/Related-Projects)
 * Forks / Other languages
   * [Java 1.4](https://github.com/mockito/mockito/wiki/Mockito-for-JVM-1.4)
   * [For other languages](https://github.com/mockito/mockito/wiki/Mockito-for-other-languages)
