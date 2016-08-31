@@ -1,6 +1,6 @@
 ## If you want to use Mockito with JVM < 1.5 you have 3 options:
 
-1. get **all your code** upgraded to newer java (c'mon, you've got to do it at some point, plus JDK5 has already reached its end of servce life!)
+1. get **all your code** upgraded to newer java (c'mon, you've got to do it at some point, plus JDK5 has already reached its end of service life!)
 
 2. get **your test code** upgraded to newer java. You don't have to change production code - just set up your IDE & build tool to use jvm 1.5 to compile & run your tests. It may be tricky sometimes (you might need separate projects if you use Eclipse, etc) but there are Mockito users who managed to set it up.
 
