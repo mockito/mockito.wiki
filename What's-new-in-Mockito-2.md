@@ -49,6 +49,22 @@ Mockito has not been at rest for past years, thanks to the Java community that h
                                                .silent();
   ```
 
+* Lazy verification is possible with the `VerificationCollector` Rule:
+
+  ```java
+  @Rule
+  public VerificationCollector collector = MockitoJUnit.collector();
+  ```
+  In a test method, all verifications are collected and reported at the end (if there are any failures):
+
+  ```java
+  IMethods methods = mock(IMethods.class);
+  // Both methods are not called, but will be reported at once
+  verify(methods).simpleMethod();
+  verify(methods).byteReturningMethod();
+  ```
+  The default non-lazy way would stop at the verification of `simpleMethod` and not report the missing verification of `byteReturningMethod`.
+
 * Improved generics signatures in several places. That should come handy for matchers especially. These methods are more Java 8 friendly. However note that some matcher that helped with generics for Java prior version 8 are now deprecated and will be removed in Mockito 3.
 * Better support of generic types in deep stubs
 
