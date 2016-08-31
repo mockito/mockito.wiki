@@ -1,8 +1,35 @@
+## JUnit 5 mockito extension
+This is an extension written by the JUnit team that allows to create and inject mocks in the test (and set up / tear down) methods.
+
+```java
+@ExtendWith(MockitoExtension.class)
+class MockitoExtensionInBaseClassTest {
+
+	@Mock
+	private NumberGenerator numberGenerator;
+
+	@BeforeEach
+	void initialize(@Mock MyType myType, TestInfo testInfo) {
+		when(myType.getName()).thenReturn(testInfo.getDisplayName());
+		when(numberGenerator.next()).thenReturn(42);
+	}
+
+	@Test
+	void firstTestWithInjectedMock(@Mock MyType myType) {
+		assertEquals("firstTestWithInjectedMock(MyType)", myType.getName());
+		assertEquals(42, numberGenerator.next());
+	}
+}
+```
+
+The project is located [here](https://github.com/junit-team/junit5-samples/tree/master/junit5-mockito-extension)
+
 ## Springockito
 A Spring framework extension that simplifies creation of the mocks in the spring xml context files, ex:
 
 ```xml
-<mockito:mock class="java.util.Date" id="mockedDate" /> <mockito:spy id="beanToBeSpied" />
+<mockito:mock class="java.util.Date" id="mockedDate" />
+<mockito:spy id="beanToBeSpied" />
 ```
 
 The project [homepage](https://bitbucket.org/kubek2k/springockito/wiki/Home)
