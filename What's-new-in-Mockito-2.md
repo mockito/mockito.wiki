@@ -169,7 +169,7 @@ For more, take a look at the list of [incompatible changes](https://github.com/m
 
 Mockito switched from CGLIB to the great library ByteBuddy to make mocks. This change allows Mockito to make better mocks (like copying the annotations of the mocked type). Globally switching to ByteBuddy fixed a number of issues we couldn't fix with CGLIB and globally improved mocks behaviour.
 
-If you don't know the project go to [the project's repository](https://github.com/raphw/byte-buddy. It has been coded by Rafael Winterhalter, one of the core Mockito developers. He does spent a lot of time making byte-code manipulations easier. Thanks Rafael.
+If you don't know the project go to [the project's repository](https://github.com/raphw/byte-buddy). It has been coded by Rafael Winterhalter, one of the core Mockito developers. He does spent a lot of time making byte-code manipulations easier. Thanks Rafael.
 
 
 ## Project activities
