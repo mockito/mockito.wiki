@@ -177,4 +177,4 @@ Some contributors outside the team greatly helped the project and deserve a spec
 
 * Christian Schwarz for PR, reviews and code
 * Pascal Schumacher for PR, reviews and code
-* Éric Lefevre-Ardant for monitoring the mailing-list and answering questions
+* Éric Lefevre-Ardant for his long running and continuous support on the mailing-list
