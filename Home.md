@@ -27,7 +27,7 @@ Mockito is a mocking framework for unit tests in Java. It has been designed to b
 
 ## Examples
 
-```
+```java
 // You can mock concrete classes and interfaces
 TrainSeats seats = mock(TrainSeats.class);
 
