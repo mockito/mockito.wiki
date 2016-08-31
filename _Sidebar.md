@@ -14,7 +14,8 @@
   * [Object creation](https://github.com/mockito/mockito/wiki/Mocking-Object-Creation)
   * [Declaring the mockito dependency](https://github.com/mockito/mockito/wiki/Declaring-mockito-dependency)
 
-* Contributing
+* [Contributing](https://github.com/mockito/mockito/blob/master/.github/CONTRIBUTING.md
+)
   * [Using **git** for a pull request](https://github.com/mockito/mockito/wiki/Using-git-to-prepare-your-PR-to-have-a-clean-history)
 
 * About Mockito
