@@ -25,8 +25,3 @@ Some other features:
 * Supports exact-number-of-times and at-least-once verification
 * Flexible verification or stubbing using argument matchers (`anyObject()`, `anyString()` or `refEq()` for reflection-based equality matching) 
 * Allows creating [custom argument matchers](http://mockito.googlecode.com/svn/branches/1.6/javadoc/org/mockito/Matchers.html) or using existing hamcrest matchers
-
-Distribution:
-
-* Single-jar distribution includes cglib, objenesis and source code
-* Zip distribution contains all jars, javadoc and source code
