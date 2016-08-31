@@ -1,17 +1,26 @@
-* Home
+* [Home](https://github.com/mockito/mockito/wiki)
 
 ***
 
 * News
+  * [What's new in mockito 2](https://github.com/mockito/mockito/wiki/What's-new-in-mockito-2)
+  * [News](https://github.com/mockito/mockito/wiki/News)
+
 * Mocking
-  * https://github.com/mockito/mockito/wiki/FAQ
-  * https://github.com/mockito/mockito/wiki/How-to-write-good-tests
-  * https://github.com/mockito/mockito/wiki/Greedy-algorithm-of-verfication-InOrder
-  * https://github.com/mockito/mockito/wiki/Mockito-And-Private-Methods
-  * https://github.com/mockito/mockito/wiki/Mocking-Object-Creation
+  * [F.A.Q.](https://github.com/mockito/mockito/wiki/FAQ)
+  * [How to write good tests](https://github.com/mockito/mockito/wiki/How-to-write-good-tests)
+  * [Greedy algorithm of verification `InOrder`](https://github.com/mockito/mockito/wiki/Greedy-algorithm-of-verification-InOrder)
+  * [Private methods](https://github.com/mockito/mockito/wiki/Mockito-And-Private-Methods)
+  * [Object creation](https://github.com/mockito/mockito/wiki/Mocking-Object-Creation)
+  * [Declaring the mockito dependency](https://github.com/mockito/mockito/wiki/Declaring-mockito-dependency)
 
 * Contributing
   * [Using **git** for a pull request](https://github.com/mockito/mockito/wiki/Using-git-to-prepare-your-PR-to-have-a-clean-history)
+
+* About Mockito
+  * [Features and motivation](https://github.com/mockito/mockito/wiki/Features-And-Motivations)
+  * [License](https://github.com/mockito/mockito/wiki/License)
+  * [Usage in other projects](https://github.com/mockito/mockito/wiki/Mockito-In-Use)
 
 ***
 
@@ -25,4 +34,6 @@
 *** 
 
 * Social
-  * 
+  * [Quotes](https://github.com/mockito/mockito/wiki/Quotes)
+  * [Events](https://github.com/mockito/mockito/wiki/Upcoming-Events)
+
