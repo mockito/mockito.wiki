@@ -1,4 +1,4 @@
-# Mockito 2.1.0
+# Mockito 2.1.0 _(unreleased yet)_
 
 Mockito has not been at rest for past years, thanks to the Java community that helped to craft this version.
 
@@ -118,6 +118,7 @@ For more, take a look at the list of [closed issues](https://github.com/mockito/
 
 ## Breaking changes with 1.x
 
+* Mockito 2 now requires Java 6 as a minimum.
 * Mockito don't produce the `mockito-all` artifact, this one was primarily aimed at ant users, and contained other dependencies. We felt it was time to move on and remove such artifacts as they cause problems in dependency management system like maven or gradle.
 * The `Mockito` class does not inherit from `Matchers` class anymore. Instead it inherits from `ArgumentMatchers` and `Matchers` which is deprecated as it now inherits from `ArgumentMatchers` as well.
 * `Matchers.argThat` method family had a direct dependency on hamcrest, in order to allow matchers to work without Hamcrest we had to move these API to `MockitoHamcrest`. The change is simply
