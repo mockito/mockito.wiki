@@ -10,7 +10,7 @@ Mockito is a mocking framework for unit tests in Java. It has been designed to b
 * Programatic creation of mocks via `mock()` or `spy()`
 * Programmatic stubbing via 
   * `Mockito.when(mock.action()).thenReturn(true)`
-  * `BDDMOckito.given(mock.action()).willReturn(true)`
+  * `BDDMockito.given(mock.action()).willReturn(true)`
 * Customize mock answer or provide your own
 * Programmatic verification via
   * `Mockito.verify(mock).action()`
