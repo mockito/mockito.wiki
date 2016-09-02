@@ -1,10 +1,12 @@
 # Mockito 2.1.0 _(unreleased yet)_
 
-Mockito has not been at rest for past years, thanks to the Java community that helped to craft this version.
+Mockito has not been at rest for past years, thanks to the Java community that helped to craft this version! This wiki page describes noteworthy improvements, calls out incompatible (but necessary!) changes, zooms into noteworthy implementation details, and announces new team members. Complete release notes are automatically generated and can be found [here](https://github.com/mockito/mockito/blob/master/doc/release-notes/v2.md).
+
+We hope you will enjoy Mockito 2!
 
 ## Improvements
 
-* Changed the mock maker engine from CGLIB to [ByteBuddy](http://bytebuddy.net)
+* Changed the mock maker engine from CGLIB to [ByteBuddy](http://bytebuddy.net). This allows Mockito to fix some long standing bugs we had with CGLIB, and pick up byte-code related improvements much quicker. ByteBuddy is a great library and Mockito team is excited to use it now as the default mock-creation engine!
 * Mockito do not depend on Hamcrest anymore, this way mockito can't block any user upgrade of Hamcrest.
 * Preliminary **Java 8** support. While Mockito is compiled against Java 6, it can detect Java 8 runtime and allows
   * to mock an interface with a default method
@@ -34,7 +36,7 @@ Mockito has not been at rest for past years, thanks to the Java community that h
   // detect unused stubs
   @RunWith(MockitoJUnitRunner.class)
 
-  // don't warn user about misusage, old behaviour
+  // don't detect, old behaviour
   @RunWith(MockitoJUnitRunner.Silent.class)
   ```
 
@@ -49,7 +51,7 @@ Mockito has not been at rest for past years, thanks to the Java community that h
                                                .silent();
   ```
 
-* Lazy verification is possible with the `VerificationCollector` Rule:
+* Lazy verification is possible with new incubating `VerificationCollector` Rule:
 
   ```java
   @Rule
@@ -91,7 +93,7 @@ Mockito has not been at rest for past years, thanks to the Java community that h
   Mockito.mockingDetails(mock).getMockCreationSettings()
   ```
 
-* A bit more friendliness with **JUnit 5**. The JUnit team developed a JUnit 5 extension, that allows to inject mocks in the test via method parameters : 
+* A bit more friendliness with **JUnit 5** via 3rd party extension. The JUnit team developed a JUnit 5 extension, that allows to inject mocks in the test via method parameters : 
 
   ```java
   @ExtendWith(MockitoExtension.class)
@@ -109,11 +111,11 @@ Mockito has not been at rest for past years, thanks to the Java community that h
   }
   ```
 
-  The extension repository is [here](https://github.com/junit-team/junit5-samples/tree/master/junit5-mockito-extension) and is **not managed by the mockito team**.
+  The extension repository is [here](https://github.com/junit-team/junit5-samples/tree/master/junit5-mockito-extension) and is **not managed by the mockito team**. Once JUnit 5 goes live we will look into providing built-in integration (in Mockito).
 
 * Mockito Continuous Integration and Deployment improvements
 
-For more, take a look at the list of [closed issues](https://github.com/mockito/mockito/issues?q=milestone%3A2.0+is%3Aclosed) on GH.
+For more, take a look at the list of [closed issues](https://github.com/mockito/mockito/issues?q=milestone%3A2.1+is%3Aclosed) on GH.
 
 
 ## Breaking changes with 1.x
@@ -137,7 +139,7 @@ For more, take a look at the list of [closed issues](https://github.com/mockito/
   MockitoHamcrest.charThat()
   ```
 
-* Some matchers don't have the same behaviour
+* anyX() and any(SomeType.class) matchers now reject nulls and check type. This has been long waited feature, making Mockito syntax more intuitive.
 
   * `<T> T any()` will matches anything including `null`
   * `T anyT()` / `<T> any(Class<T>)` are aliases of `<T> isA(T)`, will matches **non-null** object of given type. e.g. : 
@@ -153,7 +155,7 @@ For more, take a look at the list of [closed issues](https://github.com/mockito/
   BDDMockito.given(mock.invocation()).willThrow(Throwable...) // mockito 2.x
   ```
 
-* `MockMaker` now declares a new method `isTypeMockable(Class<?>)` which must be implemented
+* `MockMaker` now declares a new method `isTypeMockable(Class<?>)` which must be implemented. Framework integrators were requesting this feature.
 * Deprecated symbols in 1.x have been removed, like
 
   * `MockitoAnnotations.Mock`
