@@ -70,7 +70,7 @@ We hope you will enjoy Mockito 2!
   ```
   The default non-lazy way would stop at the verification of `simpleMethod` and not report the missing verification of `byteReturningMethod`.
 
-* Improved generics signatures in several places. That should come handy for matchers especially. These methods are more Java 8 friendly. However note that some matcher that helped with generics for Java prior version 8 are now deprecated and will be removed in Mockito 3.
+* Improved generics signatures in several places. That should come handy for matchers especially. These methods are more Java 8 friendly. However note that some matchers that helped with generics for Java prior version 8 are now deprecated and will be removed in Mockito 3.
 * Better support of generic types in deep stubs
 
   > **Reminder :** deeps stubs may signal that a developer is breaking the Law of Demeter)
