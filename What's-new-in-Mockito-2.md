@@ -133,6 +133,7 @@ For more, take a look at the list of [closed issues](https://github.com/mockito/
   ```java
   Matchers.argThat()
   Matchers.charThat()
+  // similar hamcrest method
   ```
 
   to 
@@ -140,14 +141,17 @@ For more, take a look at the list of [closed issues](https://github.com/mockito/
   ```java
   MockitoHamcrest.argThat()
   MockitoHamcrest.charThat()
+  // similar hamcrest method
   ```
 
-* anyX() and any(SomeType.class) matchers now reject nulls and check type. This has been long waited feature, making Mockito syntax more intuitive.
+* anyX() and any(SomeType.class) matchers now reject nulls and check type. This has been long waited feature, making Mockito syntax more intuitive. _(In the following list `T` represents some type like `Integer`, `List`)_
 
   * `<T> T any()` will matches anything including `null`
   * `T anyT()` / `<T> any(Class<T>)` are aliases of `<T> isA(T)`, will matches **non-null** object of given type. e.g. : 
     * `int anyInt()` won't match `null` (for `Integer`s) anymore
-    * `<T> List<T> anyListOf(Class<T>)` will match **non-null** `List`
+    * `int anyString()` won't match `null` (for `String`s) anymore, and will check the object is indeed a `String`
+    * `int anyMap()` won't match `null` (for `Map`s) anymore, and will check the object is indeed a `Map`
+    * `<T> List<T> anyListOf(Class<T>)` will match **non-null** `List`, and will check the object is indeed a `List`
 
   Collection type matching are shallow, it means matchers won't verify the type of contained elements, instead it relies on the compiler to warn users on generic misuses.
 
