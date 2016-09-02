@@ -7,14 +7,17 @@ We hope you will enjoy Mockito 2!
 ## Improvements
 
 * Changed the mock maker engine from CGLIB to [ByteBuddy](http://bytebuddy.net). This allows Mockito to fix some long standing bugs we had with CGLIB, and pick up byte-code related improvements much quicker. ByteBuddy is a great library and Mockito team is excited to use it now as the default mock-creation engine!
-* Mockito do not depend on Hamcrest anymore, this way mockito can't block any user upgrade of Hamcrest.
+* Mockito does not depend on Hamcrest anymore, this way mockito can't block any user upgrade of Hamcrest.
+
+  There's still `MockitoHamcrest` if you need to integrate with Hamcrest
+
 * Preliminary **Java 8** support. While Mockito is compiled against Java 6, it can detect Java 8 runtime and allows
   * to mock an interface with a default method
 
     ```java
     interface DM {
         int contract();
-        default int default_contract() { return i() + 1; }
+        default int default_contract() { return contract() + 1; }
     }
     ```
 
