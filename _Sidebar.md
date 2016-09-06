@@ -1,4 +1,4 @@
-* [Home](https://github.com/mockito/mockito/wiki)
+* [[Home]]
 
 ***
 
@@ -16,13 +16,14 @@
 
 * [Contributing](https://github.com/mockito/mockito/blob/master/.github/CONTRIBUTING.md
 )
-  * [Using **git** for a pull request](https://github.com/mockito/mockito/wiki/Using-git-to-prepare-your-PR-to-have-a-clean-history)
+  * [Using **git** for
+   a pull request](https://github.com/mockito/mockito/wiki/Using-git-to-prepare-your-PR-to-have-a-clean-history)
 
 * About Mockito
   * [[Features and motivations]]
   * [[License]]
   * [Usage in other projects](https://github.com/mockito/mockito/wiki/Mockito-In-Use)
-  * [[Mockito Continuous Delivery]]
+  * [Continuous Delivery](https://github.com/mockito/mockito/wiki/Mockito-Continuous-Delivery)
 
 ***
 
