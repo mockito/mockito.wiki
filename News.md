@@ -1,3 +1,7 @@
+*06-09-2016*: No news good news. Mockito 2.1.0 is about to get released.
+
+*H2 2014*: Continuous delivery of mockito
+
 *21-06-2012*: Szczepan's half-day Mockito workshop at [Uber Conf](http://uberconf.com/conference/denver/2012/06/session?id=25398) in Denver, Colorado.
 
 *03-06-2012*: Mockito *1.9.5-rc1* released. See the [release notes](ReleaseNotes).
