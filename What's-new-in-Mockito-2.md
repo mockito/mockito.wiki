@@ -87,7 +87,9 @@ We hope you will enjoy Mockito 2!
 * Improved `BDDMockito` API. Better mirror the Mockito stubbing API (when/then) and augment the BDD API as well :
   
   ```java
-  BDDMockito.then(mock).should(inOrder).doSomething()
+  BDDMockito.then(mock).should(inOrder).doSomething();
+  BDDMockito.then(mock).shouldHaveZeroInteractions();
+  BDDMockito.then(person).shouldHaveNoMoreInteractions();
   ```
 
 * Added the possibility to access the mock creation settings via 
