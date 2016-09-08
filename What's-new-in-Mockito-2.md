@@ -27,7 +27,7 @@ The release of Mockito 2 effectively starts Mockito 3 project that focuses on:
 * improving & extracting the continuous delivery automation to a standalone library [(#608)](https://github.com/mockito/mockito/issues/608)
 * and more!
 
-Help us! We are eager to expand the team and continue improving unit testing experience with mocks. Submit pull requests! [link] When your PR gets merged, new version of Mockito is published and it is signed with your name in the release notes!
+Help us! We are eager to expand the team and continue improving unit testing experience with mocks. Submit pull requests! _[See how to contribute](https://github.com/mockito/mockito/blob/master/.github/CONTRIBUTING.md)_. When your PR gets merged, new version of Mockito is published and it is signed with your name in the release notes!
 
 We hope you will enjoy Mockito 2! Complete release notes are automatically generated and can be found [here](https://github.com/mockito/mockito/blob/release/2.1.0-rc.1/doc/release-notes/official.md).
 
