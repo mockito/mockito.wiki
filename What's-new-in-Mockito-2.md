@@ -2,6 +2,11 @@
 
 Even cleaner tests!!! THANK you for mocking with us, your patience waiting for version **2**, and kudos to fantastic gang of contributors!
 
+- [Mockito 2.1.0 _(unreleased yet)_](#)
+	- [Introduction](#)
+	- [Noteworthy Improvements](#)
+	- [Incompatible Changes with 1.10](#)
+
 ## Introduction
 
 Mockito 2 demands even cleaner tests: remove unnecessary stubs, detect incorrect code with improved argument matchers, use Java 8 answers, and more. In 2016, Mockito has estimated user base of 2M engineers - thank you very much for mocking with us! We greatly value your feedback, feature requests and contributions: Mockito 2 contains [700 commits from almost 50 individual contributors](https://github.com/mockito/mockito/blob/release/2.1.0-rc.1/doc/release-notes/official.md)!!!
