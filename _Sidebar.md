@@ -4,7 +4,6 @@
 
 * News
   * [[What's new in Mockito 2]]
-  * [[News]]
 
 * Mocking
   * [[FAQ]]
