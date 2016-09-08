@@ -2,6 +2,16 @@
 
 Even cleaner tests!!! THANK you for mocking with us, your patience waiting for version **2**, and kudos to fantastic gang of contributors!
 
+* [Introduction](#introduction)  
+* [Noteworthy improvements](#improvements)
+* [Incompatible changes with 1.10](#incompatible)  
+* [Under the hood](#under)  
+* [Project activities](#project)  
+* [Team changes](#team)  
+* [Special thanks](#thanks)  
+
+
+<a name="introduction"/>
 ## Introduction
 
 Mockito 2 demands even cleaner tests: remove unnecessary stubs, detect incorrect code with improved argument matchers, use Java 8 answers, and more. In 2016, Mockito has estimated user base of 2M engineers - thank you very much for mocking with us! We greatly value your feedback, feature requests and contributions: Mockito 2 contains [700 commits from almost 50 individual contributors](https://github.com/mockito/mockito/blob/release/2.1.0-rc.1/doc/release-notes/official.md)!!!
@@ -21,6 +31,7 @@ Help us! We are eager to expand the team and continue improving unit testing exp
 
 We hope you will enjoy Mockito 2! Complete release notes are automatically generated and can be found [here](https://github.com/mockito/mockito/blob/release/2.1.0-rc.1/doc/release-notes/official.md).
 
+<a name="improvements"/>
 ## Noteworthy Improvements
 
 * Changed the mock maker engine from CGLIB to [ByteBuddy](http://bytebuddy.net). This allows Mockito to fix some long standing bugs we had with CGLIB, and pick up byte-code related improvements much quicker (so needed for Java 8 and Java 9). ByteBuddy is a great library and Mockito team is excited to use it now as the default mock-creation engine!
@@ -138,8 +149,10 @@ We hope you will enjoy Mockito 2! Complete release notes are automatically gener
 
 For more, take a look at the list of [closed issues](https://github.com/mockito/mockito/issues?q=milestone%3A2.1+is%3Aclosed) on GH.
 
-
+<a name="incompatible"/>
 ## Incompatible changes with 1.10
+
+We tried to minimize the amount of incompatible changes. In order to evolve the library, provide better testing experience, clean up old deprecated code, and open up for brand new exciting features we need to release a new major version. Incompatible changes like the new anyX() matcher behavior or detection of unused stubs should actually help with writing cleaner tests!
 
 * Mockito 2 now requires Java 6 as a minimum.
 * Mockito does not produce the `mockito-all` artifact anymore ; this one was primarily aimed at ant users, and contained other dependencies. We felt it was time to move on and remove such artifacts as they cause problems in dependency management system like maven or gradle.
@@ -193,20 +206,22 @@ For more, take a look at the list of [closed issues](https://github.com/mockito/
 
 For more, take a look at the list of [incompatible changes](https://github.com/mockito/mockito/issues?utf8=%E2%9C%93&q=label%3A%221.*%20incompatible%22%20) on GH.
 
+<a name="under"/>
 ## Under the hood
 
 Mockito switched from CGLIB to the great library ByteBuddy to make mocks. This change allows Mockito to make better mocks (like copying the annotations of the mocked type). Globally switching to ByteBuddy fixed a number of issues we couldn't fix with CGLIB and globally improved mocks behaviour.
 
 If you don't know the project go to [the project's repository](https://github.com/raphw/byte-buddy). It has been coded by Rafael Winterhalter, one of the core Mockito developers. He spent a lot of time making byte-code manipulations robust and easy to use. Thanks Rafael!
 
-
-## Project Activities
+<a name="project"/>
+## Project activities
 
 Tim Van Der Lippe set up a waffle, which is a board that connects to the GitHub issues / pull requests APIs and as such allows to track and organize activities on the project.
 
 The page is available here : https://waffle.io/mockito/mockito
 
-## Team Changes
+<a name="team"/>
+## Team changes
 
 The team has changed quite a bit and four developers have joined the project:
 
@@ -215,10 +230,13 @@ The team has changed quite a bit and four developers have joined the project:
 * Marcin Grzejszczak
 * Marcin Zajączkowski
 
-## Special Thanks
+<a name="thanks"/>
+## Special thanks
 
-Some contributors outside the team greatly helped the project and deserve a special mention, Thanks guys
+Many contributors outside the team greatly helped the project and deserve a special mention, Thanks guys!
 
 * Christian Schwarz for PR, reviews and code
 * Pascal Schumacher for PR, reviews and code
 * Éric Lefevre-Ardant for his long running and continuous support on the mailing-list
+
+See [all contributors](https://github.com/mockito/mockito/blob/release/2.1.0-rc.1/doc/release-notes/official.md).
