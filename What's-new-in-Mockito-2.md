@@ -152,14 +152,14 @@ For more, take a look at the list of [closed issues](https://github.com/mockito/
 <a name="incompatible"/>
 ## Incompatible changes with 1.10
 
-We tried to minimize the amount of incompatible changes. In order to evolve the library, provide better testing experience, clean up old deprecated code, and open up for brand new exciting features we need to release a new major version. Incompatible changes like the new anyX() matcher behavior or detection of unused stubs should actually help with writing cleaner tests!
+We tried to minimize the amount of incompatible changes. In order to evolve the library, provide better testing experience, clean up old deprecated code, given the [huge adoption of Java 8](http://zeroturnaround.com/rebellabs/java-tools-and-technologies-landscape-2016/#java-versions) and open up for brand new exciting features we need to release a new major version. Incompatible changes like the new `anyX()` matcher behaviour or detection of unused stubs should actually help with writing cleaner tests!
 
 * Mockito 2 now requires Java 6 as a minimum.
 * Mockito does not produce the `mockito-all` artifact anymore ; this one was primarily aimed at ant users, and contained other dependencies. We felt it was time to move on and remove such artifacts as they cause problems in dependency management system like maven or gradle.
 * The `Mockito` class does not inherit from `Matchers` class anymore. Instead `Mockito` and  `Matchers` classes both inherits from `ArgumentMatchers`. Also `Matchers` is now deprecated.
-* `Matchers.argThat` method family had a direct dependency on hamcrest, in order to allow matchers to work without Hamcrest we had to move these API to `MockitoHamcrest`. The change is simply
+* `Matchers.argThat` method family had a direct dependency on hamcrest, in order to allow matchers to work without Hamcrest we had to move these API to `MockitoHamcrest`.
 
-  change 
+  Change these 
 
   ```java
   Matchers.argThat()
