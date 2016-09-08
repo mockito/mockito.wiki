@@ -1,17 +1,33 @@
 # Mockito 2.1.0 _(unreleased yet)_
 
-Mockito has not been at rest for past years, thanks to the Java community that helped to craft this version! This wiki page describes noteworthy improvements, calls out incompatible (but necessary!) changes, zooms into noteworthy implementation details, and announces new team members. Complete release notes are automatically generated and can be found [here](https://github.com/mockito/mockito/blob/master/doc/release-notes/v2.md).
+Even cleaner tests!!! THANK you for mocking with us, your patience waiting for version **2**, and kudos to fantastic gang of contributors!
 
-We hope you will enjoy Mockito 2!
+## Introduction
 
-## Improvements
+Mockito 2 demands even cleaner tests: remove unnecessary stubs, detect incorrect code with improved argument matchers, use Java 8 answers, and more. In 2016, Mockito has estimated user base of 2M engineers - thank you very much for mocking with us! We greatly value your feedback, feature requests and contributions: Mockito 2 contains [700 commits from almost 50 individual contributors](https://github.com/mockito/mockito/blob/release/2.1.0-rc.1/doc/release-notes/official.md)!!!
 
-* Changed the mock maker engine from CGLIB to [ByteBuddy](http://bytebuddy.net). This allows Mockito to fix some long standing bugs we had with CGLIB, and pick up byte-code related improvements much quicker. ByteBuddy is a great library and Mockito team is excited to use it now as the default mock-creation engine!
-* Mockito does not depend on Hamcrest anymore, this way mockito can't block any user upgrade of Hamcrest.
+Since 2014 Mockito continually delivers: every merged pull request that passes our rigorous unit and integration tests automatically generates: documentation, release notes and artifacts in Maven Central. As much as we are proud our automation and excited about 2.1.0 release we acknowledge our problems: undelivered commitments about the final release date, too many beta versions. We will [fix](https://github.com/mockito/mockito/issues/618) this.
 
-  There's still `MockitoHamcrest` if you need to integrate with Hamcrest
+Wondering why 2.1.0 instead of 2.0.0? Read about it on our [Continuous Delivery](https://github.com/mockito/mockito/wiki/Mockito-Continuous-Delivery) page.
 
-* Preliminary **Java 8** support. While Mockito is compiled against Java 6, it can detect Java 8 runtime and allows
+The release of Mockito 2 effectively starts Mockito 3 project that focuses on:
+
+* full-blown Java 8 and Java 9 support
+* richer stubbing/mocking API [(#303)](https://github.com/mockito/mockito/issues/303)
+* improving & extracting the continuous delivery automation to a standalone library [(#608)](https://github.com/mockito/mockito/issues/608)
+* and more!
+
+Help us! We are eager to expand the team and continue improving unit testing experience with mocks. Submit pull requests! [link] When your PR gets merged, new version of Mockito is published and it is signed with your name in the release notes!
+
+We hope you will enjoy Mockito 2! Complete release notes are automatically generated and can be found [here](https://github.com/mockito/mockito/blob/release/2.1.0-rc.1/doc/release-notes/official.md).
+
+## Noteworthy Improvements
+
+* Changed the mock maker engine from CGLIB to [ByteBuddy](http://bytebuddy.net). This allows Mockito to fix some long standing bugs we had with CGLIB, and pick up byte-code related improvements much quicker (so needed for Java 8 and Java 9). ByteBuddy is a great library and Mockito team is excited to use it now as the default mock-creation engine!
+* To avoid Hamcrest version conflicts that our users reported, Mockito does not depend on Hamcrest anymore.
+  There's still `org.mockito.hamcrest.MockitoHamcrest` if you need to integrate with Hamcrest.
+
+* Preliminary **Java 8** support. While Mockito still works with Java 6, it can detect Java 8 runtime and allows
   * to mock an interface with a default method
 
     ```java
@@ -53,7 +69,7 @@ We hope you will enjoy Mockito 2!
   @Rule public MockitoRule mrule = MockitoJUnit.rule()
                                                .silent();
   ```
-
+* New API for framework integrators and advanced users: `org.mockito.listeners.MockitoListener`. We use this API internally to detect unused stubs.
 * Lazy verification is possible with new incubating `VerificationCollector` Rule:
 
   ```java
@@ -123,7 +139,7 @@ We hope you will enjoy Mockito 2!
 For more, take a look at the list of [closed issues](https://github.com/mockito/mockito/issues?q=milestone%3A2.1+is%3Aclosed) on GH.
 
 
-## Breaking changes with 1.x
+## Incompatible changes with 1.10
 
 * Mockito 2 now requires Java 6 as a minimum.
 * Mockito does not produce the `mockito-all` artifact anymore ; this one was primarily aimed at ant users, and contained other dependencies. We felt it was time to move on and remove such artifacts as they cause problems in dependency management system like maven or gradle.
@@ -181,25 +197,25 @@ For more, take a look at the list of [incompatible changes](https://github.com/m
 
 Mockito switched from CGLIB to the great library ByteBuddy to make mocks. This change allows Mockito to make better mocks (like copying the annotations of the mocked type). Globally switching to ByteBuddy fixed a number of issues we couldn't fix with CGLIB and globally improved mocks behaviour.
 
-If you don't know the project go to [the project's repository](https://github.com/raphw/byte-buddy). It has been coded by Rafael Winterhalter, one of the core Mockito developers. He does spent a lot of time making byte-code manipulations easier. Thanks Rafael.
+If you don't know the project go to [the project's repository](https://github.com/raphw/byte-buddy). It has been coded by Rafael Winterhalter, one of the core Mockito developers. He spent a lot of time making byte-code manipulations robust and easy to use. Thanks Rafael!
 
 
-## Project activities
+## Project Activities
 
 Tim Van Der Lippe set up a waffle, which is a board that connects to the GitHub issues / pull requests APIs and as such allows to track and organize activities on the project.
 
 The page is available here : https://waffle.io/mockito/mockito
 
-## Team changes
+## Team Changes
 
-The team has changed quite a bit and four developers have joined the project :
+The team has changed quite a bit and four developers have joined the project:
 
 * Rafael Winterhalter
 * Tim Van Der Lippe
 * Marcin Grzejszczak
 * Marcin Zajączkowski
 
-## Special thanks
+## Special Thanks
 
 Some contributors outside the team greatly helped the project and deserve a special mention, Thanks guys
 
