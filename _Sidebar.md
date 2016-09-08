@@ -36,5 +36,4 @@
 
 * Social
   * [[Quotes]]
-  * [[Events]]
 
