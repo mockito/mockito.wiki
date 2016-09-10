@@ -1,8 +1,11 @@
+Mockito champions true continuous delivery in the Open Source.
+
 * [Introduction](#intro)
 * [Continuous Delivery Drone](#cd)
 * [Versioning](#versioning)
 * [Why 2.1.0 and not 2.0.0?](#why2.1.0)
 * [Lessons learned](#lessons)
+* [Too many beta versions!](#betas)
 
 <a name="intro"/>
 ## Introduction
@@ -85,3 +88,9 @@ The chosen solution also tweaked the version to append the _build number_ **afte
 * If you are employing continuous delivery and publishing beta builds or wishes to set it up on your project, make sure to not increment the patch version. Instead, append the increment after the tag: `2.0.0-beta.15`. If you realized at this point you are using a problematic version scheme, do not remove the published artifacts. Look for a solution that is the least invasive to the end-users. This might differ from package-manager ecosystem and individual libraries/frameworks.
 
 * When you get the version scheme and continuous delivery correct, the benefits are very valuable. The feedback cycle is greatly shortened and debugging an issue can be done a lot quicker. End-users or contributors can easily bisect an issue by switching artifacts rather easily, instead of building source and using `git bisect`. This lowers the bar for end-users resulting in more and precise feedback.
+
+<a name="betas"/>
+## Too many beta versions!
+
+Publishing every single beta version caused confusion. Due to life priorities the active work on Mockito 2 was unfortunately intermittent. This caused prolonged beta cycle with hundreds of beta versions in Maven Central. This caused confusion and [issue #595](https://github.com/mockito/mockito/issues/595#issuecomment-245596384) discusses this problem at length. The issue will addressed by [#618](https://github.com/mockito/mockito/issues/618).
+
