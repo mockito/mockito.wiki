@@ -4,7 +4,7 @@ Continuous Delivery allows interested parties to access to the latest versions i
 
 ## Continuous Delivery
 
-We it **Continuous Delivery Drone**. You can view all source code of the _drone_ in the [`buildSrc`](https://github.com/mockito/mockito/tree/master/buildSrc) and other [`gradle scripts`](https://github.com/mockito/mockito/tree/master/gradle).
+We call it **Continuous Delivery Drone**. You can view all source code of the _drone_ in the [`buildSrc`](https://github.com/mockito/mockito/tree/master/buildSrc) and other [`gradle scripts`](https://github.com/mockito/mockito/tree/master/gradle).
 
 The script enabled the automatic generation a release and propagate it on the **bintray** and **maven** distribution channels. That included the release note generation as well ; at first it was based on commits but now it uses the GitHub API to get Issues / Pull Request data.
 
@@ -24,8 +24,6 @@ That leads to the following qestion...
 ### Why artifact 2.0.0 does not exist and 2.1.0 is the first release of Mockito 2.x ?
 
 **tldr**: the first release of Mockito 2.X is 2.1.0 and you can download this artifact from maven central.
-
-> Depending on the time of reading this page Mockito 2.X is still in development, has published its first release candidate or has been released for quite a while. Nonetheless, you might have wondered: **Why is there no `2.0.0` artifact available for Mockito?**
 
 #### Origin of the problem
 
