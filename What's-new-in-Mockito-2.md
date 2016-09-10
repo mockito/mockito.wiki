@@ -1,6 +1,8 @@
 # Mockito 2.1.0 _(unreleased yet)_
 
-Even cleaner tests!!! THANK you for mocking with us, your patience waiting for version **2**, and kudos to fantastic gang of contributors!
+Even cleaner tests!!! THANK you for writing great tests with us, your patience waiting for version **2**, and kudos to fantastic gang of contributors!
+
+We really need help getting 2.1.0 final out! Please try out the release candidate and submit feedback via GitHub issues!
 
 * [Introduction](#introduction)  
 * [Noteworthy improvements](#improvements)
