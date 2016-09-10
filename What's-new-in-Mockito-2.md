@@ -1,4 +1,4 @@
-# Mockito 2.1.0 _(unreleased yet)_
+# Mockito 2.1.0
 
 Even cleaner tests!!! THANK you for writing great tests with us, your patience waiting for version **2**, and kudos to fantastic gang of contributors!
 
