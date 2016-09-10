@@ -4,6 +4,7 @@
 
 * News
   * [[What's new in Mockito 2]]
+  * [Continuous Delivery](https://github.com/mockito/mockito/wiki/Mockito-Continuous-Delivery)
 
 * Mocking
   * [[FAQ]]
@@ -36,4 +37,3 @@
 
 * Social
   * [[Quotes]]
-
