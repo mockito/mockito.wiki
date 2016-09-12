@@ -1,15 +1,19 @@
+#Mockito Features에 대한 한글 번역 문서입니다. : http://docs.mockito.googlecode.com/hg/org/mockito/Mockito.html
+
+This Document is a Korean translation of the Mockito Features.   
+It may not be up to date as nobody in the team speaks korean, please contribute :)
+
+***
+
 <a href="https://github.com/mockito/mockito">
 <img src="https://raw.githubusercontent.com/mockito/mockito/master/src/javadoc/org/mockito/logo.png"
      srcset="https://raw.githubusercontent.com/mockito/mockito/master/src/javadoc/org/mockito/logo@2x.png 2x"
      alt="Mockito" />
 </a>
 
-#Mockito Features에 대한 한글 번역 문서입니다. : http://docs.mockito.googlecode.com/hg/org/mockito/Mockito.html
 
-This Document is a Korean translation of the Mockito Features. It may not be up to date as nobody in the team speaks korean, please contribute :)
-
-Mockito는 자바에서 단위테스트를 하기 위해 Mock을 만들어주는 프레임워크입니다. 
-Mock이 필요한 테스트에 직관적으로 사용할 수 있도록 만들어졌습니다.
+Mockito는 자바에서 단위테스트를 하기 위해 Mock을 만들어주는 프레임워크입니다.    
+   Mock이 필요한 테스트에 직관적으로 사용할 수 있도록 만들어졌습니다.
 
 * 간단한 사용법 : stub, use, verify
 * `mock()` or `spy()`을 사용해서 Mock들을 생성할 수 있습니다.
@@ -20,7 +24,7 @@ Mock이 필요한 테스트에 직관적으로 사용할 수 있도록 만들어
 * 다음을 통해 제대로 동작하는지 확인(verification)할 수 있습니다.
   * `Mockito.verify(mock).action()`
   * `BDDMockito.then(mock).should().action()`
-* `@Mock`, `@Spy`, `@Captor` or `@InjectMocks`과 같은 Annotation을 사용할 수 있습니
+* `@Mock`, `@Spy`, `@Captor` or `@InjectMocks`과 같은 Annotation을 사용할 수 있습니다. 
 * JUnit first class support via the runner `MockitoJUnitRunner` and the now favored rule `MockitoJUnit.rule()`
 
 
