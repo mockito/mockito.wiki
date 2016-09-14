@@ -24,7 +24,7 @@ Wondering why 2.1.0 instead of 2.0.0? Read about it on our [Continuous Delivery]
 
 The release of Mockito 2 effectively starts Mockito 3 project that focuses on:
 
-* full-blown Java 8 and Java 9 support
+* full-blown Java 8 support, and Java 9 support (depending on the release date)
 * richer stubbing/mocking API [(#303)](https://github.com/mockito/mockito/issues/303)
 * improving & extracting the continuous delivery automation to a standalone library [(#608)](https://github.com/mockito/mockito/issues/608)
 * and more!
@@ -40,7 +40,12 @@ We hope you will enjoy Mockito 2! Complete release notes are automatically gener
 * To avoid Hamcrest version conflicts that our users reported, Mockito does not depend on Hamcrest anymore.
   There's still `org.mockito.hamcrest.MockitoHamcrest` if you need to integrate with Hamcrest.
 
-* Preliminary **Java 8** support. While Mockito still works with Java 6, it can detect Java 8 runtime and allows
+* Preliminary **Java 8** support. 
+
+  > Note that **Java 8 prior 1.8 Update 45 has serious bugs**, that we cannot work around. It is best to use the latest Java 8 versions.
+  
+  While Mockito still works with Java 6, it can detect Java 8 runtime and allows
+  
   * to mock an interface with a default method
 
     ```java
