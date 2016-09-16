@@ -232,8 +232,8 @@ The page is available here : https://waffle.io/mockito/mockito
 
 The team has changed quite a bit and four developers have joined the project:
 
-* Rafael Winterhalter
-* Tim Van Der Lippe
+* **Rafael Winterhalter**
+* **Tim Van Der Lippe**
 * Marcin Grzejszczak
 * Marcin Zajączkowski
 
