@@ -246,4 +246,4 @@ Many contributors outside the team greatly helped the project and deserve a spec
 * Pascal Schumacher for PR, reviews and code
 * Éric Lefevre-Ardant for his long running and continuous support on the mailing-list
 
-See [all contributors](https://github.com/mockito/mockito/blob/release/2.1.0-rc.1/doc/release-notes/official.md).
+See [all contributors](https://github.com/mockito/mockito/blob/v2.1.0-RC.1/doc/release-notes/official.md).
