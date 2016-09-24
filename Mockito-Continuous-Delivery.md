@@ -12,7 +12,7 @@ Mockito champions true continuous delivery in the Open Source.
 
 Since Mockito moved to github circa 2012, the team wanted to automate the release process. At that time the build script was based on **ant**, after the repository migration the build script was progressively migrated to **gradle**. Things got interesting in 2014 as Szczepan started to experiment **continuous delivery** of Mockito.
 
-Continuous Delivery allows interested parties to access to the latest versions including betas, thus allwoing a drastically shortened feedback cycle. Examples of quick feedback cycles are issues like [#360](https://github.com/mockito/mockito/pull/360), [#335](https://github.com/mockito/mockito/pull/335) or [#237](https://github.com/mockito/mockito/pull/237). All these issues pointed to specific beta versions which allowed us to track down very quickly which pull request or commit was the culprit.
+Continuous Delivery allows interested parties to access to the latest versions including betas, thus allowing a drastically shortened feedback cycle. Examples of quick feedback cycles are issues like [#360](https://github.com/mockito/mockito/pull/360), [#335](https://github.com/mockito/mockito/pull/335) or [#237](https://github.com/mockito/mockito/pull/237). All these issues pointed to specific beta versions which allowed us to track down very quickly which pull request or commit was the culprit.
 
 <a name="cd"/>
 ## Continuous Delivery
