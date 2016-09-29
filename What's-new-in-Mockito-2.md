@@ -153,6 +153,24 @@ We hope you will enjoy Mockito 2! Complete release notes are automatically gener
   The extension repository is [here](https://github.com/junit-team/junit5-samples/tree/master/junit5-mockito-extension) and is **not managed by the mockito team**. Once JUnit 5 goes live we will look into providing built-in integration (in Mockito).
 
 * Mockito Continuous Integration and Deployment improvements
+* Last but not the least, we are introducing an **incubating** way to mock final classes / final methods. It uses a combination of Java agent instrumentation and subclassing in order to enable mockability of these types. As this work differently than our current mechanism and this one has different limitations and as we want to gather experience and user feedback, this feature had to be explicitly activated to be available ; it can be done via the mockito extension mechanism by creating the file `/mockito-extensions/org.mockito.plugins.MockMaker`
+
+  ```
+  mock-maker-inline
+  ```
+
+  Once done mockito will use this engine, and one can do :
+
+  ```java
+  FinalClass concrete = new FinalClass(); 
+
+  FinalClass mock = mock(FinalClass.class);
+  given(mock.finalMethod()).willReturn("not anymore");
+
+  assertThat(mock.finalMethod()).isNotEqualTo(concrete.finalMethod());
+  ```
+
+  At some point the team will bring a programmatic way of enabling this feature. And explore other unmockable methods. Stay tuned.
 
 For more, take a look at the list of [closed issues](https://github.com/mockito/mockito/issues?q=milestone%3A2.1+is%3Aclosed) on GH.
 
