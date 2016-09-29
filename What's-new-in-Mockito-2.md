@@ -170,7 +170,7 @@ We hope you will enjoy Mockito 2! Complete release notes are automatically gener
   assertThat(mock.finalMethod()).isNotEqualTo(concrete.finalMethod());
   ```
 
-  At some point the team will bring a programmatic way of enabling this feature. And explore other unmockable methods. Stay tuned.
+  At some point, probably in mockito 3, the team will bring a programmatic way of enabling this feature. We will explore other unmockable methods too. Stay tuned.
 
 For more, take a look at the list of [closed issues](https://github.com/mockito/mockito/issues?q=milestone%3A2.1+is%3Aclosed) on GH.
 
