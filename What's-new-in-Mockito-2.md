@@ -162,7 +162,7 @@ We hope you will enjoy Mockito 2! Complete release notes are automatically gener
   After you created this file, Mockito will automatically use this new engine and one can do :
 
   ```java
-  class final FinalClass {
+  final class FinalClass {
     final String finalMethod() { return "something"; }
   }
 
