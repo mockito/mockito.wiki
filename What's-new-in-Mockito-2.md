@@ -6,7 +6,8 @@ We really need help getting 2.1.0 final out! Please try out the release candidat
 
 * [Introduction](#introduction)  
 * [Noteworthy improvements](#improvements)
-* [Incompatible changes with 1.10](#incompatible)  
+* [Incompatible changes with 1.10](#incompatible)
+* [Mock the unmockable: opt-in mocking of final classes/methods](#unmockable)
 * [Under the hood](#under)  
 * [Project activities](#project)  
 * [Team changes](#team)  
@@ -153,7 +154,13 @@ We hope you will enjoy Mockito 2! Complete release notes are automatically gener
   The extension repository is [here](https://github.com/junit-team/junit5-samples/tree/master/junit5-mockito-extension) and is **not managed by the mockito team**. Once JUnit 5 goes live we will look into providing built-in integration (in Mockito).
 
 * Mockito Continuous Integration and Deployment improvements
-* Last but not the least, we are introducing an **incubating** way to mock final classes / final methods. It uses a combination of Java agent instrumentation and subclassing in order to enable mockability of these types. As this work differently than our current mechanism and this one has different limitations and as we want to gather experience and user feedback, this feature had to be explicitly activated to be available ; it can be done via the mockito extension mechanism by creating the file `/mockito-extensions/org.mockito.plugins.MockMaker` containing a single line:
+
+<a name="unmockable"/>
+## Mock the unmockable: opt-in mocking of final classes/methods
+
+For a long time our users suffered a disbelief when Mockito refused to mock a final class. Mocking of final methods was even more problematic, causing surprising behavior of the framework and generating angry troubleshooting. The lack of mocking finals was a chief limitation of Mockito since its inception in 2007. The root cause was the lack of sufficient support in mock creation / bytecode generation. Until Rafael Winterhalter (@rafw) decided to fix the problem and provide opt-in implementation in Mockito 2.1.0. In the releases, Mockito team will make mocking the unmockable completely seamless, greatly improving developer experience.
+
+Mocking of final classes and methods is an **incubating**, opt-in feature. It uses a combination of Java agent instrumentation and subclassing in order to enable mockability of these types. As this work differently than our current mechanism and this one has different limitations and as we want to gather experience and user feedback, this feature had to be explicitly activated to be available ; it can be done via the mockito extension mechanism by creating the file `/mockito-extensions/org.mockito.plugins.MockMaker` containing a single line:
 
   ```
   mock-maker-inline
@@ -174,7 +181,7 @@ We hope you will enjoy Mockito 2! Complete release notes are automatically gener
   assertThat(mock.finalMethod()).isNotEqualTo(concrete.finalMethod());
   ```
 
-At some point, probably in Mockito 3, the team will bring a programmatic way of using this feature. We will explore other currently unmockable methods too. Stay tuned and please let us know what you think of this feature!
+In subsequent milestones, the team will bring a programmatic way of using this feature. We will identify and provide support for all unmockable scenarios. Stay tuned and please let us know what you think of this feature!
 
 For more, take a look at the list of [closed issues](https://github.com/mockito/mockito/issues?q=milestone%3A2.1+is%3Aclosed) on GH.
 
