@@ -6,8 +6,8 @@ We really need help getting 2.1.0 final out! Please try out the release candidat
 
 * [Introduction](#introduction)  
 * [Noteworthy improvements](#improvements)
-* [Incompatible changes with 1.10](#incompatible)
 * [Mock the unmockable: opt-in mocking of final classes/methods](#unmockable)
+* [Incompatible changes with 1.10](#incompatible)
 * [Under the hood](#under)  
 * [Project activities](#project)  
 * [Team changes](#team)  
