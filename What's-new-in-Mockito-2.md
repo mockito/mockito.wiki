@@ -160,7 +160,7 @@ We hope you will enjoy Mockito 2! Complete release notes are automatically gener
 
 For a long time our users suffered a disbelief when Mockito refused to mock a final class. Mocking of final methods was even more problematic, causing surprising behavior of the framework and generating angry troubleshooting. The lack of mocking finals was a chief limitation of Mockito since its inception in 2007. The root cause was the lack of sufficient support in mock creation / bytecode generation. Until [Rafael Winterhalter](https://twitter.com/rafaelcodes) decided to fix the problem and provide opt-in implementation in Mockito 2.1.0. In the releases, Mockito team will make mocking the unmockable completely seamless, greatly improving developer experience.
 
-Mocking of final classes and methods is an **incubating**, opt-in feature. It uses a combination of Java agent instrumentation and subclassing in order to enable mockability of these types. As this work differently than our current mechanism and this one has different limitations and as we want to gather experience and user feedback, this feature had to be explicitly activated to be available ; it can be done via the mockito extension mechanism by creating the file `/mockito-extensions/org.mockito.plugins.MockMaker` containing a single line:
+Mocking of final classes and methods is an **incubating**, opt-in feature. It uses a combination of Java agent instrumentation and subclassing in order to enable mockability of these types. As this works differently to our current mechanism and this one has different limitations and as we want to gather experience and user feedback, this feature had to be explicitly activated to be available ; it can be done via the mockito extension mechanism by creating the file `/mockito-extensions/org.mockito.plugins.MockMaker` containing a single line:
 
   ```
   mock-maker-inline
@@ -192,7 +192,7 @@ We tried to minimize the amount of incompatible changes. In order to evolve the 
 
 * Mockito 2 now requires Java 6 as a minimum.
 * Mockito does not produce the `mockito-all` artifact anymore ; this one was primarily aimed at ant users, and contained other dependencies. We felt it was time to move on and remove such artifacts as they cause problems in dependency management system like maven or gradle.
-* The `Mockito` class does not inherit from `Matchers` class anymore. Instead `Mockito` and  `Matchers` classes both inherits from `ArgumentMatchers`. Also `Matchers` is now deprecated.
+* The `Mockito` class does not inherit from `Matchers` class anymore. Instead `Mockito` and  `Matchers` classes both inherit from `ArgumentMatchers`. Also `Matchers` is now deprecated.
 * `Matchers.argThat` method family had a direct dependency on hamcrest, in order to allow matchers to work without Hamcrest we had to move these API to `MockitoHamcrest`.
 
   Change these 
@@ -222,7 +222,7 @@ We tried to minimize the amount of incompatible changes. In order to evolve the 
 
   Collection type matching are shallow, it means matchers won't verify the type of contained elements, instead it relies on the compiler to warn users on generic misuses.
 
-* Some public APIs have been tweaked with varargs, this shouldn't affect a lot of user. However for library developers that rely on binary compatibility, it may require slight work.
+* Some public APIs have been tweaked with varargs, this shouldn't affect a lot of users. However for library developers that rely on binary compatibility, it may require a little work.
 
   ```java
   BDDMockito.given(mock.invocation()).willThrow(Throwable) // mockito 1.x
