@@ -2,8 +2,6 @@
 
 Even cleaner tests!!! THANK you for writing great tests with us, your patience waiting for version **2**, and kudos to fantastic gang of contributors!
 
-We really need help getting 2.1.0 final out! Please try out the release candidate and submit feedback via GitHub issues!
-
 * [Introduction](#introduction)  
 * [Noteworthy improvements](#improvements)
 * [Mock the unmockable: opt-in mocking of final classes/methods](#unmockable)
