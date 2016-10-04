@@ -15,7 +15,7 @@ Even cleaner tests!!! THANK you for writing great tests with us, your patience w
 <a name="introduction"/>
 ## Introduction
 
-Mockito 2 demands even cleaner tests: remove unnecessary stubs, detect incorrect code with improved argument matchers, use Java 8 answers, and more. In 2016, Mockito has estimated user base of 2M engineers - thank you very much for mocking with us! We greatly value your feedback, feature requests and contributions: Mockito 2 contains [700 commits from almost 50 individual contributors](https://github.com/mockito/mockito/blob/release/2.1.0-rc.1/doc/release-notes/official.md)!!!
+Mockito 2 demands even cleaner tests: remove unnecessary stubs, detect incorrect code with improved argument matchers, use Java 8 answers, and more. In 2016, Mockito has estimated user base of 2M engineers - thank you very much for mocking with us! We greatly value your feedback, feature requests and contributions: Mockito 2 contains [700 commits from almost 50 individual contributors](https://github.com/mockito/mockito/blob/v2.1.0/doc/release-notes/official.md)!!!
 
 Since 2014 Mockito continually delivers: every merged pull request that passes our rigorous unit and integration tests automatically generates: documentation, release notes and artifacts in Maven Central. As much as we are proud our automation and excited about 2.1.0 release we acknowledge our problems: undelivered commitments about the final release date, too many beta versions. We will [fix](https://github.com/mockito/mockito/issues/618) this.
 
