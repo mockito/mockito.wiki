@@ -214,8 +214,8 @@ We tried to minimize the amount of incompatible changes. In order to evolve the 
   * `<T> T any()` will matches anything including `null`
   * `T anyT()` / `<T> any(Class<T>)` are aliases of `<T> isA(T)`, will matches **non-null** object of given type. e.g. : 
     * `int anyInt()` won't match `null` (for `Integer`s) anymore
-    * `int anyString()` won't match `null` (for `String`s) anymore, and will check the object is indeed a `String`
-    * `int anyMap()` won't match `null` (for `Map`s) anymore, and will check the object is indeed a `Map`
+    * `String anyString()` won't match `null` (for `String`s) anymore, and will check the object is indeed a `String`
+    * `Map<K, V> anyMap()` won't match `null` (for `Map`s) anymore, and will check the object is indeed a `Map`
     * `<T> List<T> anyListOf(Class<T>)` will match **non-null** `List`, and will check the object is indeed a `List`
 
   Collection type matching are shallow, it means matchers won't verify the type of contained elements, instead it relies on the compiler to warn users on generic misuses.
