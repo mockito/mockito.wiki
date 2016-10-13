@@ -21,7 +21,7 @@ found valid cases for them. It's OSS after all, isn't it?
 * Cannot mock static methods 
 * Cannot mock final methods - their real behavior is executed without any exception. Mockito cannot warn you about mocking final methods so be vigilant.
 * Cannot mock `equals()`, `hashCode()`. Firstly, you should not mock those methods. Secondly, Mockito defines and depends upon a specific implementation of these methods. Redefining them might break Mockito.
-* Mocking is only possible on vms that are [supported by Objenesis](http://code.google.com/p/objenesis/wiki/ListOfCurrentlySupportedVMs). Don't worry, most vms should work just fine.
+* Mocking is only possible on vms that are [supported by Objenesis](https://github.com/easymock/objenesis/blob/master/SupportedJVMs.md). Don't worry, most vms should work just fine.
 * Spying on real methods where real implementation references outer `Class` via `OuterClass.this` is impossible. Don't worry, this is extremely rare case.
 
 #### Do you mock classes & interfaces?
