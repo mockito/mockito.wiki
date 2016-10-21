@@ -10,7 +10,7 @@ Mockito champions true continuous delivery in the Open Source.
 <a name="intro"/>
 ## Introduction
 
-For introduction to rationale see [[Continuous Delivery Overview]] page.
+For motivation see [[Continuous Delivery Overview]] page.
 
 Since Mockito moved to github circa 2012, the team wanted to automate the release process. At that time the build script was based on **ant**, after the repository migration the build script was progressively migrated to **gradle**. Things got interesting in 2014 as Szczepan started to experiment **continuous delivery** of Mockito.
 
