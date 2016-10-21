@@ -5,7 +5,7 @@
 * Main
   * [[What's new in Mockito 2]]
   * [[Continuous Delivery Overview]]
-  * [[Continuous Delivery]]
+  * [[Continuous Delivery Details]]
 
 * Mocking
   * [[FAQ]]
