@@ -37,4 +37,4 @@ See also great discussion in our [issue tracker](https://github.com/mockito/mock
 <a name="details"/>
 ## Details
 
-The details of the continuous delivery pipeline, including the historical background, are described in a separate [wiki page](https://github.com/mockito/mockito/wiki/Mockito-Continuous-Delivery).
+The details of the continuous delivery pipeline, including the historical background, are described in [[Continuous Delivery Details]].
