@@ -77,7 +77,7 @@ then(seats).should().book(Seat.in(SECOND_CLASS))
 
 ## More 
 
-* The very [latest javadoc](http://mockito.github.io/mockito/docs/current/org/mockito/Mockito.html)
+* The very [latest javadoc](http://javadoc.io/page/org.mockito/mockito-core/latest/org/mockito/Mockito.html)
 * [Release Notes](https://github.com/mockito/mockito/blob/master/doc/release-notes/official.md)
 * If you have questions, please read our [[FAQ]]
 * [Read the features and motivation](Features And Motivations)
