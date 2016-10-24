@@ -1,6 +1,8 @@
 # Semantic Versioning in Mockito
 
-Mockito has an automated release system (see [[Continuous Delivery Overview]]), the versions follow this scheme:
+Currently, all improvements to Mockito 2.x are completely backwards compatible, semantic versioning is rigorously maintained. Hence, every change automatically publishes new version (see [[Continuous Delivery Overview]]). New major version change such as Mockito 3 will trigger new beta and later on, release candidate cycle (we will not publish beta versions to central).
+
+The versions follow this scheme:
 
 ```
 major.minor.patch-tag.tagVersion
@@ -27,7 +29,6 @@ That means:
 > ```
 
 ### Tags
-Currently, all improvements to Mockito 2.x are completely backwards compatible, semantic versioning is rigorously maintained. Hence, every change publishes new version (see [[Continuous Delivery Overview]]). New major version change such as Mockito 3 will trigger new beta and later on, release candidate cycle (we will not publish beta versions to central).
 
 There are two different tags: beta or RC. Beta indicates that the version is directly generated from the master branch of the git repository.
 Beta releases are automatically published whenever we merge a pull request or push a change to the master branch.
