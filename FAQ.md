@@ -1,6 +1,9 @@
 #### What is Mockito?
 
-Mockito is a mocking framework like EasyMock or jMock. See the [main page](http://mockito.org) or [examples](http://docs.mockito.googlecode.com/hg/org/mockito/Mockito.html) for more.
+Mockito is a mocking framework for Java.
+Mockito allows convenient creation of substitues of real objects for testing purposes.
+Enjoy clean tests with mock objects, improved TDD experience and beautiful mocking API.
+See the [main page](http://mockito.org) or [examples](http://javadoc.io/page/org.mockito/mockito-core/latest/org/mockito/Mockito.html) for more.
 
 #### Is it really a mocking framework?
 
@@ -49,7 +52,7 @@ No. From the standpoint of testing... private methods don't exist. More about pr
 
 For healthy scenarios Mockito plays nicely with threads. For instance, you can run tests in parallel to speed up the build. 
 Also, you can let multiple threads call methods on a shared mock to test in concurrent conditions. Check out a 
-[`timeout()`](http://docs.mockito.googlecode.com/hg/org/mockito/Mockito.html#22) feature for testing concurrency.
+[`timeout()`](http://www.javadoc.io/page/org.mockito/mockito-core/latest/org/mockito/Mockito.html#22) feature for testing concurrency.
 
 However Mockito is only thread-safe in healthy tests, that is tests without multiple threads stubbing/verifying a shared mock.
 Stubbing or verification of a shared mock from different threads is NOT the proper way of testing because it will always lead 
@@ -123,7 +126,7 @@ The reason is that detecting unfinished stubbing wouldn't work if we allow above
 
 This sort of stubbing, e.g. mock to return mock, to return mock, etc. should be used very sporadically, *ideally never*. It clearly points out 
 violation of the [Law of Demeter](http://en.wikipedia.org/wiki/Law_of_Demeter). You don't want to mess with Demeter. Since you have been warned 
-check out Mockito [deep stubs](http://docs.mockito.googlecode.com/hg/org/mockito/Mockito.html#RETURNS_DEEP_STUBS).
+check out Mockito [deep stubs](http://www.javadoc.io/page/org.mockito/mockito-core/latest/org/mockito/Mockito.html#RETURNS_DEEP_STUBS).
 
 #### Why this FAQ doesn't have answers to my questions?
 

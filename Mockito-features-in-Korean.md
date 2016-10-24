@@ -1,4 +1,4 @@
-#Mockito Features에 대한 한글 번역 문서입니다. : http://docs.mockito.googlecode.com/hg/org/mockito/Mockito.html
+#Mockito Features에 대한 한글 번역 문서입니다. : http://www.javadoc.io/page/org.mockito/mockito-core/latest/org/mockito/Mockito.html
 
 This Document is a Korean translation of the Mockito Features.   
 It may not be up to date as nobody in the team speaks korean, please contribute :)
@@ -399,7 +399,7 @@ reset(mock);
 ```
 
 ##  18. Troubleshooting & validating framework usage (1.8.0 이상) 
-우선, 어떤 문제가 발생하더라도 우리는 여러분들이 Mockito FAQ를 읽어볼 것을 권장합니다. : http://code.google.com/p/mockito/wiki/FAQ
+우선, 어떤 문제가 발생하더라도 우리는 여러분들이 Mockito FAQ를 읽어볼 것을 권장합니다. : [[FAQ]]
 
 질문하고 싶은 것이 있다면 mockito 메일링 리스트에 남겨주세요. : http://groups.google.com/group/mockito
 
