@@ -24,13 +24,25 @@ See also Szczepan's short, highly opinionated article on [continuous delivery VS
 <a name="whynot"/>
 ###Why not?
 
-Continuous delivery model introduces risks and problems.
+Continuous delivery model introduces concerns. Q&A:
 
-- Prolonged beta phase of 2.x introduced chaos (we will never do it again!).
-- Every contribution needs to be highest quality, what if a bug slips in despite rigorous QA and great test coverage?
-- Users upset with too many versions available, which one to use? Reduced incentive to use latest version.
-- 3rd party tools like versioneye report Mockito dependencies outdated too often, reducing incentive to update to latest.
-- 3rd party tools that integrate with Mockito (like spring boot) do not know what is the best Mockito version to use.
+Q: Prolonged beta phase of 2.x introduced too many beta versions.
+A: We will never do it again!
+
+Q: Every contribution needs to be highest quality, what if a bug slips in despite rigorous QA and great test coverage?
+A: We put great deal of effort to ensure highest quality and compatibility. Bugs happen regardless of the release cadence, frequently releasing small changes helps ensuring quality.
+
+Q: Users are upset with too many versions available, which one to use? There is a risk of reduced incentive to use latest version.
+A: The best version of Mockito is the latest version. We rigorously practice semantic versioning.
+
+Q: 3rd party tools like versioneye report Mockito dependencies outdated too often, reducing incentive to update to latest.
+A: It would be great if versioneye worked better with libraries that adopted continuous delivery, such as Mockito.
+
+Q: 3rd party tools that integrate with Mockito (like spring boot) do not know what is the best Mockito version to use.
+A: Use latest version (acknowledging that it would be easier for integrators if Mockito release cadence was more similar to theirs).
+
+Q: Dependency management is harder because Mockito releases too often.
+A: Mockito fully embraces semantic versioning therefore it shouldn't introduce dependency management problems for clients.
 
 See also great discussion in our [issue tracker](https://github.com/mockito/mockito/issues/618).
 
