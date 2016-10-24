@@ -6,6 +6,7 @@
   * [[What's new in Mockito 2]]
   * [[Continuous Delivery Overview]]
   * [[Continuous Delivery Details]]
+  * [[Semantic Versioning]]
 
 * Mocking
   * [[FAQ]]
