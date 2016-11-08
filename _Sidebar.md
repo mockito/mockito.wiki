@@ -7,6 +7,7 @@
   * [[Continuous Delivery Overview]]
   * [[Continuous Delivery Details]]
   * [[Semantic Versioning]]
+  * [[Mockito Popularity and User Base]]
 
 * Mocking
   * [[FAQ]]
