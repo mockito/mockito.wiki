@@ -25,7 +25,6 @@
   * [[Features and motivations]]
   * [[License]]
   * [Usage in other projects](https://github.com/mockito/mockito/wiki/Mockito-In-Use)
-  * [Continuous Delivery](https://github.com/mockito/mockito/wiki/Mockito-Continuous-Delivery)
 
 ***
 
