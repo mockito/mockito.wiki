@@ -1,3 +1,21 @@
+# Mockito 2.2.x
+
+These are follow up release of minor merged pull request. They can be about fixing, tweaking either behaviour or API, or inner beauty.
+
+* Added matcher `<T> T nullable(Class<T>)` that will allow to express a nullable argument of type `T`
+* Added new mock details API 
+   * to get mock method invocations : 
+
+     ```java
+     Mockito.mockingDetails(a_mock).printInvocations()
+     ```
+
+   * to get stubs _statements_ (`given(...).when(...)` / `when(...).then(...)`) :
+
+     ```java
+     Mockito.mockingDetails(a_mock).getStubbing()
+     ```
+
 # Mockito 2.1.0
 
 Even cleaner tests!!! THANK you for writing great tests with us, your patience waiting for version **2**, and kudos to fantastic gang of contributors!
@@ -250,7 +268,7 @@ If you don't know the project go to [the project's repository](https://github.co
 <a name="project"/>
 ## Project activities
 
-Tim Van Der Lippe set up a waffle, which is a board that connects to the GitHub issues / pull requests APIs and as such allows to track and organize activities on the project.
+Tim Van Der Lippe set up a waffle, which is a board that connects to the GitHub issues / pull requests APIs and as such allows to track and organise activities on the project.
 
 The page is available here : https://waffle.io/mockito/mockito
 
@@ -273,4 +291,4 @@ Many contributors outside the team greatly helped the project and deserve a spec
 * Pascal Schumacher for PR, reviews and code
 * Éric Lefevre-Ardant for his long running and continuous support on the mailing-list
 
-See [all contributors](https://github.com/mockito/mockito/blob/v2.1.0-RC.1/doc/release-notes/official.md).
+See [all contributors](https://github.com/mockito/mockito/blob/v2.1.0/doc/release-notes/official.md).
