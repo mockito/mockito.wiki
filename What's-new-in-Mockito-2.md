@@ -16,6 +16,8 @@ These are follow up release of minor merged pull request. They can be about fixi
      Mockito.mockingDetails(a_mock).getStubbing()
      ```
 
+Follow the latest developments in the [release note](https://github.com/mockito/mockito/blob/release/2.x/doc/release-notes/official.md).
+
 # Mockito 2.1.0
 
 Even cleaner tests!!! THANK you for writing great tests with us, your patience waiting for version **2**, and kudos to fantastic gang of contributors!
