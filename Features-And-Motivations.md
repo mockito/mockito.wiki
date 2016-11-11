@@ -11,7 +11,7 @@ Mockito has very slim API, almost no time is needed to start mocking. There is o
 creating mocks. Just remember that stubbing goes before execution, verifications of interactions go afterwards. You'll
 soon notice how natural is that kind of mocking when TDD-ing java code.
 
-Mockito has [similar syntax to EasyMock](MockitoVSEasyMock), therefore you can refactor safely. Mockito doesn't understand 
+Mockito has [similar syntax to EasyMock](Mockito-vs-EasyMock), therefore you can refactor safely. Mockito doesn't understand 
 the notion of 'expectation'. There is only stubbing and verifications.
 
 Mockito implements what [Gerard Meszaros](http://xunitpatterns.com/Mocks,%20Fakes,%20Stubs%20and%20Dummies.html) calls a *Test Spy*.
