@@ -109,7 +109,7 @@ Unfortunately you cannot do this:
   //                         ^
 ```
 
-The reason is that detecting unfinished stubbing wouldn't work if we allow above construct. We consider is as a _'trade off'_ of framework validation 
+The reason is that detecting unfinished stubbing wouldn't work if we allow above construct. We consider this as a _'trade off'_ of framework validation 
 (see also previous FAQ entry). However you can slightly change the code to make it working:
 
 ```java
