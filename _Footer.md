@@ -6,4 +6,5 @@ Making mocking tastier! ### ПРОСЬБА К ВЛАДЕЛЬЦАМ ЭТОГО А
      alt="Mockito" />
 </a>
 
-[Repository](https://github.com/mockito/mockito) || [Wiki](https://github.com/mockito/mockito/wiki) || [@MockitoJava](https://twitter.com/mockitojava) (http://rus-demotivator.ru/uploads/posts/2010-11/1290850803_demotiv.jpg)
+[Repository](https://github.com/mockito/mockito) || [Wiki](https://github.com/mockito/mockito/wiki) || [@MockitoJava](https://twitter.com/mockitojava)
+<img src="http://rus-demotivator.ru/uploads/posts/2010-11/1290850803_demotiv.jpg" />
