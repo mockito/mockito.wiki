@@ -1,4 +1,4 @@
-Making mocking tastier! ### ПРОСЬБА К ВЛАДЕЛЬЦАМ ЭТОГО АККАУНТА ЗАКРЫТЬ ДОСТУП НА РЕДАКТИРОВАНИЕ ВИКИ КОМУ-НИ-ПОПАДЯ!
+Making mocking tastier!
 
 <a href="https://github.com/mockito/mockito">
 <img src="https://raw.githubusercontent.com/mockito/mockito/master/src/javadoc/org/mockito/logo.png"
