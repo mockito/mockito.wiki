@@ -7,4 +7,3 @@ Making mocking tastier! ### ПРОСЬБА К ВЛАДЕЛЬЦАМ ЭТОГО А
 </a>
 
 [Repository](https://github.com/mockito/mockito) || [Wiki](https://github.com/mockito/mockito/wiki) || [@MockitoJava](https://twitter.com/mockitojava)
-<script>alert("ПРОСЬБА К ВЛАДЕЛЬЦАМ ЭТОГО АККАУНТА ЗАКРЫТЬ ДОСТУП НА РЕДАКТИРОВАНИЕ ВИКИ КОМУ-НИ-ПОПАДЯ!");</script>
