@@ -267,6 +267,12 @@ Mockito switched from CGLIB to the great library ByteBuddy to make mocks. This c
 
 If you don't know the project go to [the project's repository](https://github.com/raphw/byte-buddy). It has been coded by Rafael Winterhalter, one of the core Mockito developers. He spent a lot of time making byte-code manipulations robust and easy to use. Thanks Rafael!
 
+<a name="requirements"/>
+Due to bugs present in early Java 8 VMs, mockito can only work on up to date JVMs, e.g.
+
+* Minimum Oracle Hotspot working version is 1.8.0u45
+* It has been reported that early IBM J9 have issues, as IBM version scheme is a bit confusing and as we don't have access to all J9 versions we can't pinpoint a minimum specific version, what we know is that version `R28_jvm.28_20150630_1742_B255633` don't work but version `R28_Java8_SR3_20160719_1144_B312156` is fine. (See [#801](https://github.com/mockito/mockito/issues/801))
+
 <a name="project"/>
 ## Project activities
 
