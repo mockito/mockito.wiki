@@ -126,7 +126,7 @@ We hope you will enjoy Mockito 2! Complete release notes are automatically gener
 * Improved generics signatures in several places. That should come handy for matchers especially. These methods are more Java 8 friendly. However note that some matchers that helped with generics for Java prior version 8 are now deprecated and will be removed in Mockito 3.
 * Better support of generic types in deep stubs
 
-  > **Reminder :** deeps stubs may signal that a developer is breaking the Law of Demeter
+  > **Reminder :** deep stubs may signal that a developer is breaking the [Law of Demeter](https://en.wikipedia.org/wiki/Law_of_Demeter)
 
 * Mockito can spy abstract classes (with no argument constructor)
 * Various improvements from mock injection, to variable printing, code cleanup
