@@ -25,7 +25,7 @@ Typically, test doubles with invariants are better created as fakes: proper Java
 
 HttpServletRequest has what? 30 or 40 methods? And who's to say it won't gain more?
 
-Ideally, for common interfaces like HttpServletRequest, there should already be a FakeHttpServletRequest classes created and tested by someone so we can just use for free. But if you are ever like me to be caught off guard on a large interface that no one has bothered to create a proper fake implementation while all you needed is to test the SUT that uses only 2 or 3 methods, use spy.
+Ideally, for common interfaces like HttpServletRequest, there should already be a FakeHttpServletRequest class created and tested by someone so we can just use for free. But if you are ever like me to be caught off guard on a large interface that no one has bothered to create a proper fake implementation while all you needed is to test the SUT that uses only 2 or 3 methods, use spy.
 
 Mockito's `@Spy` offers a middle-ground where you don't have to give up one benefit for the other. Say, I know my SUT only deals with request attributes, such fake implementation is rather trivial to implement, with @Spy, because I can just override the 3 methods I care about:
 
