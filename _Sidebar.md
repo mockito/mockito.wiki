@@ -16,6 +16,7 @@
   * [Private methods](https://github.com/mockito/mockito/wiki/Mockito-And-Private-Methods)
   * [Object creation](https://github.com/mockito/mockito/wiki/Mocking-Object-Creation)
   * [[Declaring mockito dependency]]
+  * [[Using Spies (and Fakes)]]
 
 * [Contributing](https://github.com/mockito/mockito/blob/master/.github/CONTRIBUTING.md
 )
