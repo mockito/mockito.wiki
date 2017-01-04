@@ -238,7 +238,7 @@ Instead, consider using an abstract class with `@Spy`:
 
 // Don't need the setUp() any more.
 
-static abstract class UserService implements UserService {
+static abstract class StubUserService implements UserService {
   @Override public boolean addUsers(List<User> users, Policy policy) {
     assertThat(users).isNotEmpty();
     ...
