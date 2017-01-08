@@ -283,7 +283,7 @@ The page is available here : https://waffle.io/mockito/mockito
 <a name="team"/>
 ## Team changes
 
-The team has changed quite a bit and 3 developers have joined the project:
+The team has changed quite a bit and 3 core developers have joined the project:
 
 * Rafael Winterhalter
 * Tim Van Der Lippe
