@@ -1,10 +1,10 @@
 # Mockito is mainstream for testing Java with mocks
 
-Since Mockito became mainstream circa 2009/2010 we stopped maintaining and updating the quotes.
-
 We estimate number of Mockito users to be 2M, based on simple math: according to Oracle (2016 JavaOne data), there are 10M java engs, let's say half of them write unit test (very sad but probably true), let's say half of the remainder uses Mockito.
 
 *Stack Overflow* community-accepted answer to "[What's the best mock framework for Java?](http://stackoverflow.com/questions/22697/whats-the-best-mock-framework-for-java)" is Mockito.
+
+Since Mockito became mainstream circa 2009/2010 we no longer actively maintain and update the quotes because we believe that the effort does not bring sufficient value.
 
 ----
 
