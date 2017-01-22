@@ -68,7 +68,7 @@ abstract class CustomerCreations {
 }
 ```
 
-Mockito is about focusing about interactions between objects, which is the most essential part of _Object Oriented Programming_ (or [messaging](http://c2.com/cgi/wiki?AlanKayOnMessaging)).
+Mockito is about focusing on interactions between objects, which is the most essential part of _Object Oriented Programming_ (or [messaging](http://c2.com/cgi/wiki?AlanKayOnMessaging)).
 
 #### Read the Growing Object Oriented Software Guided by Tests
 
