@@ -35,10 +35,13 @@ Even the notorious web developers know what to drink to keep smiling. The [Phock
 
 Mathematicians will certainly enjoy [MMockito](https://github.com/vperic/mmockito) by Vladimir Perić.
 
-
 ## TypeScript
 
 If you like strong typing and want to develop front end app, try TypeScript and [ts-mockito](https://github.com/NagRock/ts-mockito).
+
+## Dart
+
+Mocking framework for Dart inspired on Mockito: https://github.com/dart-lang/mockito
 
 ## Did I miss something? 
 
