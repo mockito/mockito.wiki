@@ -19,12 +19,24 @@ found valid cases for them. It's OSS after all, isn't it?
 
 #### What are the limitations of Mockito 
 
-* Needs Java 6+ (versions 1.x support Java 5+)
-* Cannot mock final classes
+###### Specific to Mockito 2.x
+
+* Requires Java 6+
 * Cannot mock static methods 
-* Cannot mock final methods - their real behavior is executed without any exception. Mockito cannot warn you about mocking final methods so be vigilant.
+* Cannot mock constructors
 * Cannot mock `equals()`, `hashCode()`. Firstly, you should not mock those methods. Secondly, Mockito defines and depends upon a specific implementation of these methods. Redefining them might break Mockito.
-* Mocking is only possible on vms that are [supported by Objenesis](https://github.com/easymock/objenesis/blob/master/SupportedJVMs.md). Don't worry, most vms should work just fine.
+* Mocking is only possible on VMs that are [supported by Objenesis](https://github.com/easymock/objenesis/blob/2.5/SupportedJVMs.md). Don't worry, most VMs should work just fine.
+* Spying on real methods where real implementation references outer `Class` via `OuterClass.this` is impossible. Don't worry, this is extremely rare case.
+
+###### Specific to Mockito 1.x
+
+* Needs Java 5+
+* Cannot mock final classes
+* Cannot mock final methods - their real behavior is executed without any exception. Mockito cannot warn you about mocking final methods so be vigilant.
+* Cannot mock static methods 
+* Cannot mock constructors
+* Cannot mock `equals()`, `hashCode()`. Firstly, you should not mock those methods. Secondly, Mockito defines and depends upon a specific implementation of these methods. Redefining them might break Mockito.
+* Mocking is only possible on VMs that are [supported by Objenesis (Note Objenesis is in version 2.1)](https://github.com/easymock/objenesis/blob/2.2/SupportedJVMs.md). Don't worry, most VMs should work just fine.
 * Spying on real methods where real implementation references outer `Class` via `OuterClass.this` is impossible. Don't worry, this is extremely rare case.
 
 #### Do you mock classes & interfaces?
