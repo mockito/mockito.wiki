@@ -19,7 +19,7 @@ found valid cases for them. It's OSS after all, isn't it?
 
 #### What are the limitations of Mockito 
 
-###### Specific limitations to Mockito 2.x
+###### Mockito 2.x specific limitations
 
 * Requires Java 6+
 * Cannot mock static methods 
@@ -28,7 +28,7 @@ found valid cases for them. It's OSS after all, isn't it?
 * Mocking is only possible on VMs that are [supported by Objenesis](https://github.com/easymock/objenesis/blob/2.5/SupportedJVMs.md). Don't worry, most VMs should work just fine.
 * Spying on real methods where real implementation references outer `Class` via `OuterClass.this` is impossible. Don't worry, this is extremely rare case.
 
-###### Specific limitation to Mockito 1.x
+###### Mockito 1.x Specific limitations
 
 * Needs Java 5+
 * Cannot mock final classes
