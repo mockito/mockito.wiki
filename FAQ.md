@@ -1,14 +1,13 @@
 #### What is Mockito?
 
 Mockito is a mocking framework for Java.
-Mockito allows convenient creation of substitues of real objects for testing purposes.
+Mockito allows convenient creation of substitutes of real objects for testing purposes.
 Enjoy clean tests with mock objects, improved TDD experience and beautiful mocking API.
 See the [main page](http://mockito.org) or [examples](http://javadoc.io/page/org.mockito/mockito-core/latest/org/mockito/Mockito.html) for more.
 
 #### Is it really a mocking framework?
 
-There is a [bit of confusion](http://monkeyisland.pl/2008/03/21/lets-spy/) around the vocabulary. Technically speaking 
-Mockito is a Test Spy framework. Usually developers use Mockito instead of a mocking framework. Test Spy framework allows 
+There is a [bit of confusion](http://monkeyisland.pl/2008/03/21/lets-spy/) around the vocabulary. Technically speaking, Mockito is a Test Spy framework. Usually developers use Mockito instead of a mocking framework. Test Spy framework allows 
 to verify behaviour (like mocks) and stub methods (like good old hand-crafted stubs).
 
 #### Why is Mockito so simple?
@@ -68,7 +67,7 @@ Also, you can let multiple threads call methods on a shared mock to test in conc
 
 However Mockito is only thread-safe in healthy tests, that is tests without multiple threads stubbing/verifying a shared mock.
 Stubbing or verification of a shared mock from different threads is NOT the proper way of testing because it will always lead 
-to intermittent behavior. In general mutable state + assertions in multi-threaded environment lead to random results. If you 
+to intermittent behavior. In general, mutable state + assertions in multi-threaded environment lead to random results. If you 
 do stub/verify a shared mock across threads you will face occasional exceptions like: `WrongTypeOfReturnValue`, etc.
 
 #### Can I verify `toString()`?
