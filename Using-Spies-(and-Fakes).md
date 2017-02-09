@@ -201,14 +201,14 @@ static abstract class DummySubModel implements SubModel {
 }
 ```
 
-## Default behvavior
+## Default behavior
 
 * **Do** use `spy()` or `@Spy` on an abstract class to implement the default behavior.
 * **Do not** `doAnswer()` in a `setUp()` or `@Before` method.
 * **Do** declare method parameters with the correct types and use them away.
 * **Do not** cast.
 
-Ever needed to stub a default behavior of a method in setUp()? This isn't uncommon:
+It isn't uncommon to stub a method with default behavior in `setUp()`:
 ```java
 @Mock private UserService userService;
 
@@ -226,13 +226,13 @@ Ever needed to stub a default behavior of a method in setUp()? This isn't uncomm
 }
 ```
 
-While it works, it's got several things that could use some sweetening:
+While it works, the code isn't too readable or maintainable:
 * The casts!
 * The unchecked casts!
 * The method signature and the implementation read backwards.
 * The need of the matchers, especially `Matchers.<List<User>>any()` or `any(List.class)` with free unchecked warnings.
 
-Instead, consider using an abstract class with `@Spy`:
+Instead, consider to use an abstract class with `@Spy`:
 ```java
 @Spy private StubUserService userService;
 
@@ -246,6 +246,6 @@ static abstract class StubUserService implements UserService {
   }
 }
 ```
-And what's also sweet? Your IDE brings you instantly to the method body if you "Open definition".
+As a bonus, your IDE brings you instantly to `addUsers()` method body if you "Open definition".
 
-Don't worry, you can still stub `addUsers()` method with explicit `when()` or verify it using `verify(userService).addUsers(...)`.
+Can I still stub `addUsers()` method with explicit `when()` or verify it using `verify(userService).addUsers(...)`? Yes, you can!
