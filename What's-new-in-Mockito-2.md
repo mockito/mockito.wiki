@@ -228,6 +228,25 @@ We tried to minimize the amount of incompatible changes. In order to evolve the 
   MockitoHamcrest.charThat()
   // similar hamcrest method
   ```
+* `InvocationOnMock.getArgumentAt(int,Class)` was replaced with `InvocationOnMock.getArgument(int)`, it simplifies the implementation of custom answers.
+  
+  Change these
+  ```java
+  public Object answer(InvocationOnMock invocation) {
+    MyClass first = getArgumentAt(0,MyClass.class);
+    ...
+  }
+  ```
+
+  to
+
+  ```java
+  public Object answer(InvocationOnMock invocation) {
+    MyClass first = getArgument(0);
+    ...
+  }
+  ```
+
 
 * anyX() and any(SomeType.class) matchers now reject nulls and check type. This has been long waited feature, making Mockito syntax more intuitive. _(In the following list `T` represents some type like `Integer`, `List`)_
 
