@@ -1,7 +1,7 @@
 # Estimated 2M users, Top 3 Java library
 
 Multiple studies were done on popularity of Java libraries, using very large representative sample of Open Source projects from GitHub.
-[Study from 2016](http://blog.takipi.com/we-analyzed-60678-libraries-on-github-here-are-the-top-100/) places "mockito-all" on 7th place.
+[Study from 2016](http://blog.takipi.com/the-top-100-java-libraries-in-2016-after-analyzing-47251-dependencies) places "mockito-all" on 7th place.
 Mockito is actually number #3 library because the study considers "mockito-all" and "mockito-core" artifacts as different libraries.
 If you look at the [raw data](https://docs.google.com/spreadsheets/d/19hO0L9WOC0XWXPnYX-216_Qbz705ajIAsSQFhGmgp9A/edit#gid=0) of the study and combine the result of "mockito-core" and "mockito-all", Mockito jumps to 3rd place surpassing even Guava.
 
