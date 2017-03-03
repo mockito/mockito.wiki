@@ -1,14 +1,19 @@
-# Mockito is mainstream for testing Java with mocks
+# Estimated 2M users, Top 3 Java library
 
-We estimate number of Mockito users to be 2M, based on simple math: according to Oracle (2016 JavaOne data), there are 10M java engs, let's say half of them write unit test (very sad but probably true), let's say half of the remainder uses Mockito.
+Multiple studies were done on popularity of Java libraries, using very large representative sample of Open Source projects from GitHub.
+[Study from 2016](http://blog.takipi.com/we-analyzed-60678-libraries-on-github-here-are-the-top-100/) places "mockito-all" on 7th place.
+Mockito is actually number #3 library because the study considers "mockito-all" and "mockito-core" artifacts as different libraries.
+If you look at the [raw data](https://docs.google.com/spreadsheets/d/19hO0L9WOC0XWXPnYX-216_Qbz705ajIAsSQFhGmgp9A/edit#gid=0) of the study and combine the result of "mockito-core" and "mockito-all", Mockito jumps to 3rd place surpassing even Guava.
 
-*Stack Overflow* community-accepted answer to "[What's the best mock framework for Java?](http://stackoverflow.com/questions/22697/whats-the-best-mock-framework-for-java)" is Mockito.
-
-Since Mockito became mainstream circa 2009/2010 we no longer actively maintain and update the quotes because we believe that the effort does not bring sufficient value.
+* Historical studies ([2015](http://blog.takipi.com/we-analyzed-60678-libraries-on-github-here-are-the-top-100/), [2013](http://blog.takipi.com/we-analyzed-30000-github-projects-here-are-the-top-100-libraries-in-java-js-and-ruby/)) also rank Mockito in top java libraries, ~3rd place for "mockito-all" + "mockito-core" combined.
+* *Stack Overflow* community-accepted answer to "[What's the best mock framework for Java?](http://stackoverflow.com/questions/22697/whats-the-best-mock-framework-for-java)" is Mockito.
+* We estimate number of Mockito users to be 2M, based on simple math: according to Oracle (2017 JavaOne data), there are ~10M java engs. Let's say half of them write unit test (very sad but probably true). Let's say half of the remainder uses Mockito.
 
 ----
 
-## Quotes we collected before mass adoption of Mockito
+## Quotes (no longer maintained)
+
+When Mockito hit the mainstream we stopped maintaining and adding new quotes.
 
 *Dan North*, the originator of BDD, about [the workshop](http://jaoo.dk/presentation/Test+Driven+Development) at [JAOO 2008](http://jaoo.dk) conference:
 
