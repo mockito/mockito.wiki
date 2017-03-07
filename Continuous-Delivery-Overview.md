@@ -1,4 +1,4 @@
-Mockito champions true continuous delivery in the Open Source.
+Mockito champions true continuous delivery in the Open Source. This page contains the overview of automated release model. For technical details see [[Continuous Delivery Details]].
 
 * [Introduction](#intro)
 * [Why?](#why)
