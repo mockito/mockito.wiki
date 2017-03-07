@@ -12,6 +12,8 @@ Mockito champions true continuous delivery in the Open Source.
 
 For motivation see [[Continuous Delivery Overview]] page.
 
+In early 2017 the team decided to change the release model, for more details see [Continuous Delivery Pipeline 2.0](https://github.com/mockito/mockito/issues/911).
+
 Since Mockito moved to github circa 2012, the team wanted to automate the release process. At that time the build script was based on **ant**, after the repository migration the build script was progressively migrated to **gradle**. Things got interesting in 2014 as Szczepan started to experiment **continuous delivery** of Mockito.
 
 Continuous Delivery allows interested parties to access to the latest versions including betas, thus allowing a drastically shortened feedback cycle. Examples of quick feedback cycles are issues like [#360](https://github.com/mockito/mockito/pull/360), [#335](https://github.com/mockito/mockito/pull/335) or [#237](https://github.com/mockito/mockito/pull/237). All these issues pointed to specific beta versions which allowed us to track down very quickly which pull request or commit was the culprit.
@@ -95,4 +97,3 @@ The chosen solution also tweaked the version to append the _build number_ **afte
 ## Too many beta versions!
 
 Publishing every single beta version caused confusion. Due to life priorities the active work on Mockito 2 was unfortunately intermittent. This caused prolonged beta cycle with hundreds of beta versions in Maven Central. This caused confusion and [issue #595](https://github.com/mockito/mockito/issues/595#issuecomment-245596384) discusses this problem at length. The issue will addressed by [#618](https://github.com/mockito/mockito/issues/618).
-
