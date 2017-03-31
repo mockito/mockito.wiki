@@ -31,8 +31,8 @@ Even cleaner tests!!! THANK you for writing great tests with us, your patience w
 * [Team changes](#team)  
 * [Special thanks](#thanks)  
 
-
 <a name="introduction"/>
+
 ## Introduction
 
 Mockito 2 demands even cleaner tests: remove unnecessary stubs, detect incorrect code with improved argument matchers, use Java 8 answers, and more. In 2016, Mockito has estimated user base of 2M engineers - thank you very much for mocking with us! We greatly value your feedback, feature requests and contributions: Mockito 2 contains [700 commits from almost 50 individual contributors](https://github.com/mockito/mockito/blob/v2.1.0/doc/release-notes/official.md)!!!
@@ -53,6 +53,7 @@ Help us! We are eager to expand the team and continue improving unit testing exp
 We hope you will enjoy Mockito 2! Complete release notes are automatically generated and can be found [here](https://github.com/mockito/mockito/blob/v2.1.0/doc/release-notes/official.md).
 
 <a name="improvements"/>
+
 ## Noteworthy Improvements
 
 * Changed the mock maker engine from CGLIB to [ByteBuddy](http://bytebuddy.net). This allows Mockito to fix some long standing bugs we had with CGLIB, and pick up byte-code related improvements much quicker (so needed for Java 8 and Java 9). ByteBuddy is a great library and Mockito team is excited to use it now as the default mock-creation engine!
@@ -174,6 +175,7 @@ We hope you will enjoy Mockito 2! Complete release notes are automatically gener
 * Mockito Continuous Integration and Deployment improvements
 
 <a name="unmockable"/>
+
 ## Mock the unmockable: opt-in mocking of final classes/methods
 
 For a long time our users suffered a disbelief when Mockito refused to mock a final class. Mocking of final methods was even more problematic, causing surprising behavior of the framework and generating angry troubleshooting. The lack of mocking finals was a chief limitation of Mockito since its inception in 2007. The root cause was the lack of sufficient support in mock creation / bytecode generation. Until [Rafael Winterhalter](https://twitter.com/rafaelcodes) decided to fix the problem and provide opt-in implementation in Mockito 2.1.0. In the releases, Mockito team will make mocking the unmockable completely seamless, greatly improving developer experience.
@@ -204,6 +206,7 @@ In subsequent milestones, the team will bring a programmatic way of using this f
 For more, take a look at the list of [closed issues](https://github.com/mockito/mockito/issues?q=milestone%3A2.1+is%3Aclosed) on GH.
 
 <a name="incompatible"/>
+
 ## Incompatible changes with 1.10
 
 We tried to minimize the amount of incompatible changes. In order to evolve the library, provide better testing experience, clean up old deprecated code, given the [huge adoption of Java 8](http://zeroturnaround.com/rebellabs/java-tools-and-technologies-landscape-2016/#java-versions) and open up for brand new exciting features we need to release a new major version. Incompatible changes like the new `anyX()` matcher behaviour or detection of unused stubs should actually help with writing cleaner tests!
@@ -280,6 +283,7 @@ We tried to minimize the amount of incompatible changes. In order to evolve the 
 For more, take a look at the list of [incompatible changes](https://github.com/mockito/mockito/issues?utf8=%E2%9C%93&q=label%3A%221.*%20incompatible%22%20) on GH.
 
 <a name="under"/>
+
 ## Under the hood
 
 Mockito switched from CGLIB to the great library ByteBuddy to make mocks. This change allows Mockito to make better mocks (like copying the annotations of the mocked type). Globally switching to ByteBuddy fixed a number of issues we couldn't fix with CGLIB and globally improved mocks behaviour.
@@ -293,6 +297,7 @@ Due to bugs present in early Java 8 VMs, mockito can only work on up to date JVM
 * It has been reported that early IBM J9 have issues, as IBM version scheme is a bit confusing and as we don't have access to all J9 versions we can't pinpoint a minimum specific version, what we know is that version `R28_jvm.28_20150630_1742_B255633` don't work but version `R28_Java8_SR3_20160719_1144_B312156` is fine. (See [#801](https://github.com/mockito/mockito/issues/801))
 
 <a name="project"/>
+
 ## Project activities
 
 Tim Van Der Lippe set up a waffle, which is a board that connects to the GitHub issues / pull requests APIs and as such allows to track and organise activities on the project.
@@ -300,6 +305,7 @@ Tim Van Der Lippe set up a waffle, which is a board that connects to the GitHub 
 The page is available here : https://waffle.io/mockito/mockito
 
 <a name="team"/>
+
 ## Team changes
 
 The team has changed quite a bit and 3 core developers have joined the project:
@@ -309,6 +315,7 @@ The team has changed quite a bit and 3 core developers have joined the project:
 * Marcin Zajączkowski
 
 <a name="thanks"/>
+
 ## Special thanks
 
 Many contributors outside the team greatly helped the project and deserve a special mention, Thanks guys!
