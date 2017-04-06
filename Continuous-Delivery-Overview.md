@@ -13,7 +13,7 @@ Mockito continuously delivers every change to production by publishing new versi
 
 <a name="why"/>
 
-###Why?
+### Why?
 
 - **Productivity**. Accumulating features without a release adds management overhead and release candidate cycle overhead. Time allocated to release management can be better spent on adding great features to Mockito that can delight our users.
 - **Sustainability**. Releases are very sustainable ensuring continual improvement of software. Open Source project is maintained by volunteers who may need to step out from project to catch up with life. This would potentially leave unfinished changes, delaying the release to our users.
@@ -25,7 +25,7 @@ See also Szczepan's short, highly opinionated article on [continuous delivery VS
 
 <a name="whynot"/>
 
-###Why not?
+### Why not?
 
 Continuous delivery model introduces concerns. Q&A:
 
