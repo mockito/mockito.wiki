@@ -6,11 +6,13 @@ Mockito champions true continuous delivery in the Open Source. This page contain
 * [Details](#details)
 
 <a name="intro"/>
+
 ## Introduction
 
 Mockito continuously delivers every change to production by publishing new version to central repository. This methodology is different than traditional release management, where features and bugfixes are accumulated before they get released. In traditional model, the release starts with “beta” or “release candidate” cycle to flesh out eventual bugs, followed by the release of a final version. Why does Mockito use continuous delivery model as opposed to traditional model?
 
 <a name="why"/>
+
 ###Why?
 
 - **Productivity**. Accumulating features without a release adds management overhead and release candidate cycle overhead. Time allocated to release management can be better spent on adding great features to Mockito that can delight our users.
@@ -22,6 +24,7 @@ Mockito continuously delivers every change to production by publishing new versi
 See also Szczepan's short, highly opinionated article on [continuous delivery VS traditional release model](https://www.linkedin.com/pulse/continuous-delivery-vs-traditional-release-model-szczepan-faber).
 
 <a name="whynot"/>
+
 ###Why not?
 
 Continuous delivery model introduces concerns. Q&A:
@@ -47,6 +50,7 @@ A: Mockito fully embraces semantic versioning therefore it shouldn't introduce d
 See also great discussion in our [issue tracker](https://github.com/mockito/mockito/issues/618).
 
 <a name="details"/>
+
 ## Details
 
 The details of the continuous delivery pipeline, including the historical background, are described in [[Continuous Delivery Details]].
