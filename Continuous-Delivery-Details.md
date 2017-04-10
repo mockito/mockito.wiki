@@ -8,6 +8,7 @@ Mockito champions true continuous delivery in the Open Source.
 * [Too many beta versions!](#betas)
 
 <a name="intro"/>
+
 ## Introduction
 
 For motivation see [[Continuous Delivery Overview]] page.
@@ -19,6 +20,7 @@ Since Mockito moved to github circa 2012, the team wanted to automate the releas
 Continuous Delivery allows interested parties to access to the latest versions including betas, thus allowing a drastically shortened feedback cycle. Examples of quick feedback cycles are issues like [#360](https://github.com/mockito/mockito/pull/360), [#335](https://github.com/mockito/mockito/pull/335) or [#237](https://github.com/mockito/mockito/pull/237). All these issues pointed to specific beta versions which allowed us to track down very quickly which pull request or commit was the culprit.
 
 <a name="cd"/>
+
 ## Continuous Delivery
 
 We call it **Continuous Delivery Drone**. You can view all source code of the _drone_ in the [`buildSrc`](https://github.com/mockito/mockito/tree/master/buildSrc) and other [`gradle scripts`](https://github.com/mockito/mockito/tree/master/gradle).
@@ -28,6 +30,7 @@ The script enabled the automatic generation a release and propagate it on the **
 The first releases to benefit from continuous delivery were the `1.10.x`. For each new change on master, either a bunch of commits pushed or PR merge, the drone kicked in and performed the release and incremented the version number.
 
 <a name="versioning"/>
+
 ## Versioning
 
 Before the introduction of the continuous delivery drone, the team intuitively followed the [semver](http://semver.org/) _scheme_. Upon the the introduction of the introduction of the continuous delivery, the version scheme was the same.
@@ -40,6 +43,7 @@ The `1.10.x` line, could follow semver `x` being the build number :
 That leads to the following qestion...
 
 <a name="why2.1.0"/>
+
 ### Why artifact 2.0.0 does not exist and 2.1.0 is the first release of Mockito 2.x ?
 
 **tldr**: the first release of Mockito 2.X is 2.1.0 and you can download this artifact from maven central.
@@ -87,6 +91,7 @@ The chosen solution also tweaked the version to append the _build number_ **afte
 ```
 
 <a name="lessons"/>
+
 ## Lessons learned
 
 * If you are employing continuous delivery and publishing beta builds or wishes to set it up on your project, make sure to not increment the patch version. Instead, append the increment after the tag: `2.0.0-beta.15`. If you realized at this point you are using a problematic version scheme, do not remove the published artifacts. Look for a solution that is the least invasive to the end-users. This might differ from package-manager ecosystem and individual libraries/frameworks.
@@ -94,6 +99,7 @@ The chosen solution also tweaked the version to append the _build number_ **afte
 * When you get the version scheme and continuous delivery correct, the benefits are very valuable. The feedback cycle is greatly shortened and debugging an issue can be done a lot quicker. End-users or contributors can easily bisect an issue by switching artifacts rather easily, instead of building source and using `git bisect`. This lowers the bar for end-users resulting in more and precise feedback.
 
 <a name="betas"/>
+
 ## Too many beta versions!
 
 Publishing every single beta version caused confusion. Due to life priorities the active work on Mockito 2 was unfortunately intermittent. This caused prolonged beta cycle with hundreds of beta versions in Maven Central. This caused confusion and [issue #595](https://github.com/mockito/mockito/issues/595#issuecomment-245596384) discusses this problem at length. The issue will addressed by [#618](https://github.com/mockito/mockito/issues/618).
