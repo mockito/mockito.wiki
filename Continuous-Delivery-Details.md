@@ -1,7 +1,7 @@
 Mockito champions true continuous delivery in the Open Source.
 
 * [Introduction](#intro)
-* [Continuous Delivery Drone](#cd)
+* [Continuous Delivery](#cd)
 * [Versioning](#versioning)
 * [Why 2.1.0 and not 2.0.0?](#why2.1.0)
 * [Lessons learned](#lessons)
