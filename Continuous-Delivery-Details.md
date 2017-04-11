@@ -13,9 +13,7 @@ Mockito champions true continuous delivery in the Open Source.
 
 For motivation see [[Continuous Delivery Overview]] page.
 
-In early 2017 the team decided to change the release model, for more details see [Continuous Delivery Pipeline 2.0](https://github.com/mockito/mockito/issues/911).
-
-Since Mockito moved to github circa 2012, the team wanted to automate the release process. At that time the build script was based on **ant**, after the repository migration the build script was progressively migrated to **gradle**. Things got interesting in 2014 as Szczepan started to experiment **continuous delivery** of Mockito.
+Mockito implements continuous delivery since 2014. In early 2017 the team decided to change the release model, for motivation and the design spec see [Continuous Delivery Pipeline 2.0](https://github.com/mockito/mockito/issues/911).
 
 Continuous Delivery allows interested parties to access to the latest versions including betas, thus allowing a drastically shortened feedback cycle. Examples of quick feedback cycles are issues like [#360](https://github.com/mockito/mockito/pull/360), [#335](https://github.com/mockito/mockito/pull/335) or [#237](https://github.com/mockito/mockito/pull/237). All these issues pointed to specific beta versions which allowed us to track down very quickly which pull request or commit was the culprit.
 
@@ -23,11 +21,23 @@ Continuous Delivery allows interested parties to access to the latest versions i
 
 ## Continuous Delivery
 
-We call it **Continuous Delivery Drone**. You can view all source code of the _drone_ in the [`buildSrc`](https://github.com/mockito/mockito/tree/master/buildSrc) and other [`gradle scripts`](https://github.com/mockito/mockito/tree/master/gradle).
+Mockito Continous Delivery Pipeline is implemented using [Mockito Release Tools library](https://github.com/mockito/mockito-release-tools) and configured in ["release.gradle"](https://github.com/mockito/mockito/blob/release/2.x/gradle/root/release.gradle) file.
 
-The script enabled the automatic generation a release and propagate it on the **bintray** and **maven** distribution channels. That included the release note generation as well ; at first it was based on commits but now it uses the GitHub API to get Issues / Pull Request data.
+Below is in progress ([issue #911](https://github.com/mockito/mockito/issues/911)).
 
-The first releases to benefit from continuous delivery were the `1.10.x`. For each new change on master, either a bunch of commits pushed or PR merge, the drone kicked in and performed the release and incremented the version number.
+Every pull request / change on the main branch automatically triggers release build on [Travis CI](https://travis-ci.org/mockito/mockito). If the release criteria are met (green tests, not a pull request, etc.) a new version is published automatically. Consult the build log for details on the detailed release criteria.
+
+When building Mockito, the version number from ["version.properties"](https://github.com/mockito/mockito/blob/release/2.x/version.properties) file is used. During the release process this file is automatically updated (patch version bump) and pushed. By default, the release increments the 'patch' part of the version, for example: 2.8.10 -> 2.8.11. For more information about the version numbers see [Semantic Versioning reference](http://semver.org).
+
+New patch versions are uploaded to ["mockito-development"](https://bintray.com/mockito/maven/mockito-development) Bintray package hosted in ["mockito/maven"](https://bintray.com/mockito/maven) Bintray repository. See official reference on what are key concepts of Bintray: [repositories, packages and versions](https://bintray.com/docs/usermanual/intro/intro_keyconcepts.html#anchorRepoPkgVsn). New versions that land in "mockito-development" package **are not** automatically included in well-known public repository (JCenter, Maven Central). They are available for everybody to download from https://dl.bintray.com/mockito/maven/ (you can point your build.gradle or maven settings to this url).
+
+Every some time, the team decides to publish a new notable version that is **automatically included** in well-known public repository such as JCenter and Maven Central. We do it by bumping version in the "version.properties" to a new major or minor version, for example: 2.10.0, 3.3.0, 4.0.0 (note that 'patch' part of the version is '0'). When the release process detects that it's building a new minor or major version, it uploads the binaries to ["mockito"](https://bintray.com/mockito/maven/mockito) Bintray package that is automatically linked with JCenter and synced with Maven Central.
+
+All Mockito versions, "notable" and "development" versions are available for everybody to use at https://dl.bintray.com/mockito/maven. Traditionally, Mockito always published all new versions to JCenter and Maven Central. However, the [community requested us](https://github.com/mockito/mockito/issues/618) to tweak the release model and avoid too many releases in central repositories. Hence, only notable versions land in Central, all the other versions stay at Bintray.
+
+Notable and development versions have exactly the same quality, pass the same rigorous code review and are verified with immense battery of automated tests. Development versions honor semantic versioning and will not break your code. You can safely use any version of Mockito, latest notable or latest development version. Notable Mockito releases are available in Maven Central, JCenter and Mockito's Bintray repository. All Mockito releases are available in Mockito's Bintray repository (https://dl.bintray.com/mockito/maven/).
+
+End of [issue #911](https://github.com/mockito/mockito/issues/911) in-progress.
 
 <a name="versioning"/>
 
