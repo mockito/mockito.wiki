@@ -33,7 +33,7 @@ One area one could investigate to check the validity of the tests is _mutation t
 
 _This is not a hard line, but crossing this line may have repercussions! (it most likely will)_
 
-> TDD is just as much about design than it is about test, when mocking an external API the test cannot be used to drive the design, the API belongs to someone else ; this third party can and will change the signature and behaviour of the API.
+> TDD is just as much about design as it is about test, when mocking an external API the test cannot be used to drive the design, the API belongs to someone else ; this third party can and will change the signature and behaviour of the API.
 
 1. Imagine code that mocks a third party lib. After a particular upgrade of a third library, the logic might change a bit, but the test suite will execute just fine, because it's mocked. So later on, thinking everything is good to go, the build-wall is green after all, the software is deployed and... _Boom_
 2. It may be a sign that the current design is not decoupled enough from this third party library.
