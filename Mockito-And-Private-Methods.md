@@ -1,6 +1,6 @@
 Why Mockito doesn't mock private methods?
 
-Firstly, we are not dogmatic about mocking private methods. We just don't care about private methods because from the standpoint of testing private methods don't exist.
+Firstly, we are not dogmatic about mocking private methods. We just don't care about private methods because from the standpoint of testing, private methods don't exist.
 Here are a couple of reasons Mockito doesn't mock private methods:
 
 1. It requires hacking of classloaders that is never bullet proof and it changes the API (you must use custom test runner, annotate the class, etc.).
