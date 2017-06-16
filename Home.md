@@ -43,11 +43,11 @@ System.out.println(seats.book(Seat.near(AISLE).in(FIRST_CLASS)));
 
 // the following verification passes because 
 // .book(Seat.near(WINDOW).in(FIRST_CLASS)) has been invoked
-verify(seats).book(Seat.near(WINDOW).in(FIRST_CLASS))
+verify(seats).book(Seat.near(WINDOW).in(FIRST_CLASS));
 
 // the following verification fails because 
 // .book(Seat.in(SECOND_CLASS)) has not been invoked
-verify(seats).book(Seat.in(SECOND_CLASS))
+verify(seats).book(Seat.in(SECOND_CLASS));
 ```
 
 The BDD way :
@@ -68,11 +68,11 @@ System.out.println(seats.book(Seat.near(AISLE).in(FIRST_CLASS)));
 
 // the following verification passes because 
 // .book(Seat.near(WINDOW).in(FIRST_CLASS)) has been invoked
-then(seats).should().book(Seat.near(WINDOW).in(FIRST_CLASS))
+then(seats).should().book(Seat.near(WINDOW).in(FIRST_CLASS));
 
 // the following verification fails because 
 // .book(Seat.in(SECOND_CLASS)) has not been invoked
-then(seats).should().book(Seat.in(SECOND_CLASS))
+then(seats).should().book(Seat.in(SECOND_CLASS));
 ```
 
 ## More 
