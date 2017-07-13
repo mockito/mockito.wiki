@@ -50,14 +50,14 @@ If for some reason a change has to be made afterward, for whatever reasons: revi
 * 18d8ace - Added new awesome feature
 ```
 
-Multiple commit just create nooise in the PR, and they don't help to understand the change, even less when the history has to be read again.
-To clean that history yuo have to use the git's _interactive rebase_
+Multiple commit just create noise in the PR, and they don't help to understand the change, even less when the history has to be read again.
+To clean that history you have to use the git's _interactive rebase_
 
 ```bash
 git rebase --interactive HEAD~7
 ```
 
-It will open on aditor with the `7` chosen commits (in the opposite order) :
+It will open an editor with the `7` chosen commits (in the opposite order) :
 
 ```
 pick 18d8ace Added new awesome feature
@@ -116,9 +116,9 @@ git commit --message="Adds awesome feature"
 
 ### pushing the branch with modified history
 
-If everything is ok just perform a _push force_, it is required as the history has changed and git forbids push that modify the history on the remote, that's why we need to indicate git it's ok.
+If everything is ok just perform a _push force_, it is required as the history has changed and git forbids push that modify the history on the remote, that's why we need to indicate git it's OK.
 
-The follwoing command specify the _remote_ and the branch, it is important if using git with a version inferior to 2.0.0, see more about the [push.default config](http://stackoverflow.com/questions/23918062/simple-vs-current-push-default-in-git-for-decentralized-workflow)
+The following command specify the _remote_ and the branch, it is important if using git with a version inferior to 2.0.0, see more about the [push.default config](http://stackoverflow.com/questions/23918062/simple-vs-current-push-default-in-git-for-decentralized-workflow)
 
 ```bash
 git push -f origin pr_that_improve_stuffs
