@@ -3,7 +3,7 @@ This wiki contains brainstorming and plan to provide first class support for Kot
 # Ideas and challenges
 
 * Kotlin has very nice lambda support which creates opportunities to improve Mockito API.
-* In Kotlin, all classes are sealed by default. Mockito cannot mock final class by default ([#657](https://github.com/mockito/mockito/issues/657)).
+* In Kotlin, all classes are final by default. Mockito cannot mock final class by default ([#657](https://github.com/mockito/mockito/issues/657)).
 * Kotlin support can be similar (same?) as Java8 support. Currently, Mockito supports Java8 lambdas via [separate GitHub project](https://github.com/szpak/mockito-java8) maintained by Marcin Zajączkowski.
 * There is an existing mockito-kotlin library, maintained by Niek Haarman, see the [GitHub project](https://github.com/nhaarman/mockito-kotlin).
 
