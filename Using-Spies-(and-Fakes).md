@@ -1,12 +1,8 @@
 This page describes a few (common) scenarios where Mockito spies work effectively.
 
-## Invariants and State-based Objects
+## Invariants and State
 
-* **Do** implement object invariants with spies.
-* **Do not** `mock()` or `when().thenReturn()` invariants.
-* **Do not** specify unrelated interface methods when implementing invariants.
-
-Mock object can be a great tool if used properly. But when the test double has invariants to be respected, mocking isn't almost effective at this kind of job.
+Mock object can be a great tool if used properly. But when the test double has invariants to be respected, mocking isn't most effective at this kind of job.
 
 #### Case Study 1: _to test a servlet that uses `HttpServletRequest`_
 
@@ -19,21 +15,17 @@ when(reqStub.getParameterMap()).thenReturn(ImmutableMap.of(key, new String[]{val
 Mocking or stubbing getParameterMap() causes brittle tests because there are several different ways in which the subject under test's implementation could interact with the request object.
 It could call `request.getParameterMap().get(key)`, or `request.getParameterValues(key)`.
 
-Similarly, the SUT could call `setAttribute(key, value)` and then later the code would expect to read it through `getAttribute(key)`; or expect to get a null if `removeAttribute(key)` was called on some code path. None of that is mock object's strong suit.
+Typically, test doubles with invariants are better created as fakes: proper Java classes that override methods with behavior.
 
-Typically, test doubles with invariants are better created as fakes: proper Java classes that override methods with behavior, except, well, fakes are not cheap.
+The main problem with fakes is that they require more code than you may want to write: HttpServletRequest has like 30 or 40 methods to implement, among which only 2 or 3 methods are relevant to the test.
 
-HttpServletRequest has what? 30 or 40 methods? And who's to say it won't gain more?
-
-Ideally, for common interfaces like HttpServletRequest, there should already be a FakeHttpServletRequest class created and tested by someone so we can just use for free. But if you are ever like me to be caught off guard on a large interface that no one has bothered to create a proper fake implementation while all you needed is to test the SUT that uses only 2 or 3 methods, use spy.
-
-Mockito's `@Spy` offers a middle-ground where you don't have to give up one benefit for the other. Say, I know my SUT only deals with request attributes, such fake implementation is rather trivial to implement, with @Spy, because I can just override the 3 methods I care about:
+Mockito's `@Spy` offers allows the test to only implement the 2 or 3 methods of interest and leave the rest abstract:
 
 ```java
 @Spy private FakeHttpServletRequest request;
 
 @Test public void testBadAttributeCausesAutoLogout() {
-  request.addAttribute(MAGIC_ATTRIBUTE_KEY, "bad");
+  request.setAttribute(MAGIC_ATTRIBUTE_KEY, "bad");
   new LoginServlet().service(request, response);
   verify(request).logout();
 }
@@ -54,7 +46,8 @@ static abstract class FakeHttpServletRequest implements HttpServletRequest {
   }
 }
 ```
-And did you see that line calling `verify(request).logout()` on the spy? It means that not only can we implement plain old Java methods for better invariant handling, we don't lose out the ability to use it as a mock where mocks work better: testing interactions (in this case, logout() be called once and only once).
+
+Not only stubbing state, the above test can still use `verify(request).logout()` to verify interactions: logout() be called once and only once.
 
 
 #### Case Study 2: _to test a JobScheduler that uses `ScheduledExecutorService`_
@@ -140,11 +133,11 @@ While it requires a bit of code in the FakeScheduledExecutorService class, we ge
 
 It's worth noting that the class being spied is allowed to be non-static innner class of the test class, which enables it to read state from other fields (in this case, the clock object). Using this technique, we make the executor and the clock working together seamlessly.
 
-## Dummy objects
 
-* **Do** use `spy()` or `@Spy` to create dummies
-* **Do not** return a mock from helper methods.
-* **Do not** use `when().thenReturn()` to program dummies.
+* **Do** implement object invariants with spies.
+* **Do not** `mock()` or `when().thenReturn()` invariants.
+
+## Dummy objects
 
 A somewhat common mistake is as reported in this Stack Overflow [thread](http://stackoverflow.com/questions/26318569/unfinished-stubbing-detected-in-mockito). That is, trying to use a factory helper that returns a mock while configuring another mock. The code can look quite innocent and puzzling:
 ```java
@@ -201,12 +194,11 @@ static abstract class DummySubModel implements SubModel {
 }
 ```
 
-## Default behavior
+* **Do** use `spy()` or `@Spy` to create dummies
+* **Do not** return a mock from helper methods.
+* **Do not** use `when().thenReturn()` to program dummies.
 
-* **Do** use `spy()` or `@Spy` on an abstract class to implement the default behavior.
-* **Do not** `doAnswer()` in a `setUp()` or `@Before` method.
-* **Do** declare method parameters with the correct types and use them away.
-* **Do not** cast.
+## Default behavior
 
 It isn't uncommon to stub a method with default behavior in `setUp()`:
 ```java
@@ -227,10 +219,9 @@ It isn't uncommon to stub a method with default behavior in `setUp()`:
 ```
 
 While it works, the code isn't too readable or maintainable:
-* The casts!
-* The unchecked casts!
+* The casts! Unchecked!
 * The method signature and the implementation read backwards.
-* The need of the matchers, especially `Matchers.<List<User>>any()` or `any(List.class)` with free unchecked warnings.
+* The need of the matchers. Look at that `Matchers.<List<User>>any()`.
 
 Instead, consider to use an abstract class with `@Spy`:
 ```java
@@ -246,6 +237,41 @@ static abstract class StubUserService implements UserService {
   }
 }
 ```
-As a bonus, your IDE brings you instantly to `addUsers()` method body if you "Open definition".
 
-Can I still stub `addUsers()` method with explicit `when()` or verify it using `verify(userService).addUsers(...)`? Yes, you can!
+And again, `verify(userService).addUsers(...)` is supported; `when(userService.addUsers(...)` is supported when needed.
+
+* **Do** use `spy()` or `@Spy` on an abstract class to implement the default behavior.
+* **Do** declare method parameters with the correct types and use them away.
+* **Do not** `doAnswer()` in a `setUp()` or `@Before` method.
+* **Do not** cast.
+
+## Matchers for `List` elements.
+
+Mockito supports parameter matchers so for example one can write `when(userService.addUser(notNull()))`.
+
+But when the parameter is a `List<User>` instead, you can't do `when(userService.addUser(asList(noNull(), eq(user))))`.
+
+`@Spy` can be used as a workaround:
+
+```java
+
+@Spy private StubUserService userService;
+
+@Test public void testSecondUser() {
+  User user = ...;
+  when(userService.doAddUsers(notNull(), eq(user))).thenReturn(false);
+  ...
+}
+
+static abstract class StubUserService implements UserService {
+  @Override public boolean addUsers(List<User> users, Policy policy) {
+    return doAddUsers(users.toArray(new User[0]));
+  }
+
+  abstract boolean doAddUsers(User... users);
+}
+```
+
+The abstract class `StubUserService` declares a matcher friendly varargs method `doAddUsers(User...)` and delegates to it. The tests can then use the matcher friendly abstract method to stub and verify.
+
+As a general rule of thumb, the StubUserService code should be self-evidently correct. Be careful not to add non-trivial logic to the delegating code because conditionals and complex logic in tests can lead to false-negative tests (tests that pass for the wrong reason).
