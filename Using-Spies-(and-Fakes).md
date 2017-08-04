@@ -255,7 +255,7 @@ But when the parameter is a `List<User>` instead, you can't do `when(userService
 
 ```java
 
-@Spy private StubUserService userService;
+@Spy private MockUserService userService;
 
 @Test public void testSecondUser() {
   User user = ...;
@@ -263,7 +263,7 @@ But when the parameter is a `List<User>` instead, you can't do `when(userService
   ...
 }
 
-static abstract class StubUserService implements UserService {
+static abstract class MockUserService implements UserService {
   @Override public boolean addUsers(List<User> users, Policy policy) {
     return doAddUsers(users.toArray(new User[0]));
   }
@@ -272,6 +272,6 @@ static abstract class StubUserService implements UserService {
 }
 ```
 
-The abstract class `StubUserService` declares a matcher friendly varargs method `doAddUsers(User...)` and delegates to it. The tests can then use the matcher friendly abstract method to stub and verify.
+The abstract class `MockUserService` declares a matcher friendly varargs method `doAddUsers(User...)` and delegates to it. The tests can then use the matcher friendly abstract method to stub and verify.
 
-As a general rule of thumb, the StubUserService code should be self-evidently correct. Be careful not to add non-trivial logic to the delegating code because conditionals and complex logic in tests can lead to false-negative tests (tests that pass for the wrong reason).
+As a general rule of thumb, the MockUserService code should be self-evidently correct. Be careful not to add non-trivial logic to the delegating code because conditionals and complex logic in tests can lead to false-negative tests (tests that pass for the wrong reason).
