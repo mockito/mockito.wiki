@@ -69,8 +69,8 @@ System.out.println(mockedList.get(1));
 System.out.println(mockedList.get(999));
   
 // stubbing 된 부분이 호출되는지 확인할 수 있긴 하지만 불필요한 일입니다.
-// 만일 코드에서 get(0)의 리턴값을 확인하려고 하면 테스트가 깨집니다.
-// 만일 코드에서 get(0)의 리턴값에 대해 관심이 없다면 stubbing 하면 안 됩니다. 더 많은 정보를 위해서는 여기를 읽어보세요.
+// 만일 코드에서 get(0)의 리턴값을 확인하려고 하면, 다른 어딘가에서 테스트가 깨집니다.
+// 만일 코드에서 get(0)의 리턴값에 대해 관심이 없다면, stubbing되지 않았어야 합니다. 더 많은 정보를 위해서는 여기를 읽어보세요.
 verify(mockedList).get(0)
 ```
 
