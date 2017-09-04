@@ -1,3 +1,14 @@
+# Mockito 2.10.0 (unreleased yet)
+
+TODO add information about new APIs
+
+# Mockito 2.9.0
+
+Notable changes ([all changes](https://github.com/mockito/mockito/blob/release/2.x/doc/release-notes/official.md)):
+
+- bumped ByteBuddy 1.6.14 -> 1.7.0 (inline mocking, bugfixes)
+- bumped Objenesis 2.5 -> 2.6 (Java9, bugfixes)
+
 # Mockito 2.2.x
 
 These are follow up release of minor merged pull request. They can be about fixing, tweaking either behaviour or API, or inner beauty.
