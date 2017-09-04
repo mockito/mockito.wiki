@@ -1,3 +1,7 @@
+# Introduction
+
+This wiki page contains high level narrative about Mockito 2.x development. Comprehensive, fully automated release notes are automatically generated into a separate document: [Mockito Release Notes](https://github.com/mockito/mockito/blob/release/2.x/doc/release-notes/official.md). We use http://shipkit.org to automatically generate beautiful and informative release notes.
+
 # Mockito 2.10.0 (unreleased yet)
 
 TODO add information about new APIs
