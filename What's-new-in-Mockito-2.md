@@ -4,7 +4,9 @@ This wiki page contains high level narrative about Mockito 2.x development. Comp
 
 # Mockito 2.10.0 (unreleased yet)
 
-TODO add information about new APIs
+In Summer 2017 we decided that Mockito [should offer better API](https://www.linkedin.com/pulse/mockito-vs-powermock-opinionated-dogmatic-static-mocking-faber) for advanced framework integrations. The new API is not intended for users who want to write unit tests. It is intended for other test tools and mocking frameworks that need to extend or wrap Mockito with custom logic. During the design and implementation process ([#1110](https://github.com/mockito/mockito/issues/1110)) we have improved existing and developed new public API elements.
+
+For details see the Javadoc for main Mockito class. For feedback, please leave comment in [issue #1110](https://github.com/mockito/mockito/issues/1110).
 
 # Mockito 2.9.0
 
