@@ -2,7 +2,7 @@
 
 This wiki page contains high level narrative about Mockito 2.x development. Comprehensive, fully automated release notes are automatically generated into a separate document: [Mockito Release Notes](https://github.com/mockito/mockito/blob/release/2.x/doc/release-notes/official.md). We use http://shipkit.org to automatically generate beautiful and informative release notes.
 
-# Mockito 2.10.0 (unreleased yet)
+# Mockito 2.10.0
 
 In Summer 2017 we decided that Mockito [should offer better API](https://www.linkedin.com/pulse/mockito-vs-powermock-opinionated-dogmatic-static-mocking-faber) for advanced framework integrations. The new API is not intended for users who want to write unit tests. It is intended for other test tools and mocking frameworks that need to extend or wrap Mockito with custom logic. During the design and implementation process ([#1110](https://github.com/mockito/mockito/issues/1110)) we have improved existing and developed new public API elements.
 
