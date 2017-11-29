@@ -207,7 +207,7 @@ It isn't uncommon to stub a method with default behavior in `setUp()`:
 @Before public void setUp() {
   doAnswer(new Answer<Object>() {
     @Override public Object answer(InvocationOnMock invocationOnMock) {
-      @SuppressWarnings("unchecked)  // It's static type declared by the method signature.
+      @SuppressWarnings("unchecked")  // It's static type declared by the method signature.
       List<User> users = (List<User>) invocationOnMock.getArguments()[0];
       Policy policy = (Policy) invocationOnMock.getArguments()[1];
       assertThat(users).isNotEmpty();
