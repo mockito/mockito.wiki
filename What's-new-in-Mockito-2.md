@@ -248,6 +248,7 @@ We tried to minimize the amount of incompatible changes. In order to evolve the 
   MockitoHamcrest.charThat()
   // similar hamcrest method
   ```
+
 * `InvocationOnMock.getArgumentAt(int,Class)` was replaced with `InvocationOnMock.getArgument(int)`, it simplifies the implementation of custom answers.
   
   Change these
@@ -298,6 +299,14 @@ We tried to minimize the amount of incompatible changes. In order to evolve the 
   * Some classes are now static
 
 For more, take a look at the list of [incompatible changes](https://github.com/mockito/mockito/issues?utf8=%E2%9C%93&q=label%3A%221.*%20incompatible%22%20) on GH.
+
+### Some useful regular expressions for migration with Intellij and Eclipse:
+
+* replace `import org.mockito.runners.MockitoJUnitRunner;` with `import org.mockito.junit.MockitoJUnitRunner;`
+* replace `@RunWith(MockitoJUnitRunner.class)` with `@RunWith(MockitoJUnitRunner.Silent.class)` (Only for a softer migration. Should be switched back to non silent mode after everything compiles)
+* replace `import(.*)org.mockito.(Mockito|Matchers).argThat` with `importorg.mockito.hamcrest.MockitoHamcrest.argThat;`
+* replace `.getArgumentAt[(]([a-zA-Z0-9]*),.*?[)]{1}` with `.getArgument()`
+
 
 <a name="under"/>
 
