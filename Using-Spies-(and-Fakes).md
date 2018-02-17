@@ -19,7 +19,7 @@ Typically, test doubles with invariants are better created as fakes: proper Java
 
 The main problem with fakes is that they require more code than you may want to write: HttpServletRequest has like 30 or 40 methods to implement, among which only 2 or 3 methods are relevant to the test.
 
-Mockito's `@Spy` offers allows the test to only implement the 2 or 3 methods of interest and leave the rest abstract:
+Mockito's `@Spy` allows the test to only implement the 2 or 3 methods of interest and leave the rest abstract:
 
 ```java
 @Spy private FakeHttpServletRequest request;
