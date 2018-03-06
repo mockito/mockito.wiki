@@ -15,7 +15,7 @@ mock. It is recommended that you use one or other of these patterns, whenever yo
 
 ### Pattern 1 - using one-line methods for object creation
 
-To use pattern 1 (testing a class called `Foo`), you would replace a call like
+To use pattern 1 (testing a class called `MyClass`), you would replace a call like
 
 ```java
 Foo foo = new Foo( a, b, c ); 
