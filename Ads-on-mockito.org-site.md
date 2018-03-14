@@ -1,6 +1,6 @@
 # Why we are showing an ad on mockito.org site?
 
-At the moment, we are paying several maintenance fees for our website http://mockito.org, which include a domain fee and server costs.
+At the moment, we are paying domain fee for our website http://mockito.org.
 Up to this point, these fees have been paid voluntarily by the Mockito maintainers.
 However, we would like to fund the project fees with income from the website itself.
 By putting ads on the website, we hope to generate minimal yet sufficient income to pay for the website upkeep.
