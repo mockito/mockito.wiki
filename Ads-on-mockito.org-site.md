@@ -1,0 +1,1 @@
+Why we are showing an ad on mockito.org site? We are trying to see if an add can help us cover costs (like domain fee) and fund the project a bit. Maintaining Mockito is a huge time commitment by a group of enthusiasts, getting funding would help us. If you are bothered by the ad, let us know (ticket in GitHub)!
