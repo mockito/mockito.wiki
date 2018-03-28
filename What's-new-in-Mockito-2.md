@@ -56,7 +56,7 @@ Mockito 2 demands even cleaner tests: remove unnecessary stubs, detect incorrect
 
 Since 2014 Mockito continually delivers: every merged pull request that passes our rigorous unit and integration tests automatically generates: documentation, release notes and artifacts in Maven Central. As much as we are proud our automation and excited about 2.1.0 release we acknowledge our problems: undelivered commitments about the final release date, too many beta versions. We will [fix](https://github.com/mockito/mockito/issues/618) this.
 
-Wondering why 2.1.0 instead of 2.0.0? Read about it on our [Continuous Delivery](https://github.com/mockito/mockito/wiki/Continuous-Delivery-Overview) page.
+Wondering why 2.1.0 instead of 2.0.0? Read about it on our [Continuous Delivery Details](https://github.com/mockito/mockito/wiki/Continuous-Delivery-Details#why2.1.0) page.
 
 The release of Mockito 2 effectively starts Mockito 3 project that focuses on:
 
