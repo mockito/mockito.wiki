@@ -13,7 +13,7 @@ This wiki contains brainstorming and plan to provide first class support for Kot
 //mock creation
 val mock = mock<MyClass> {
     when { getText() } thenReturn "text"
-    given { getText() } willReturn "text”
+    given { getText() } willReturn "text"
 }
 val mock = mock<MyClass>(withSettings().stubOnly()) {
     //...
