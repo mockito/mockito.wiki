@@ -304,8 +304,9 @@ For more, take a look at the list of [incompatible changes](https://github.com/m
 
 * replace `import org.mockito.runners.MockitoJUnitRunner;` with `import org.mockito.junit.MockitoJUnitRunner;`
 * replace `@RunWith(MockitoJUnitRunner.class)` with `@RunWith(MockitoJUnitRunner.Silent.class)` (Only for a softer migration. Should be switched back to non silent mode after everything compiles)
-* replace `import(.*)org.mockito.(Mockito|Matchers).argThat` with `importorg.mockito.hamcrest.MockitoHamcrest.argThat;`
-* replace `.getArgumentAt[(]([a-zA-Z0-9]*),.*?[)]{1}` with `.getArgument()`
+* replace `import (.*) org.mockito.(Mockito|Matchers).argThat;` with `import $1 org.mockito.hamcrest.MockitoHamcrest.argThat;`
+* replace `(\w+).getArgumentAt[(]([a-zA-Z0-9]*),\s*(.*?).class[)]\.` with `(($3)$1.getArgument($2)).`
+* replace `.getArgumentAt[(]([a-zA-Z0-9]*),.*?[)]` with `.getArgument($1)`
 
 
 <a name="under"/>
