@@ -12,7 +12,7 @@ There are multiple blog entries explaining git, I find the following two quite c
 
 Note these action rewrite history, and it's easy to get lost, in git there multiple ways to fix things and to prevent errors, for example it is possible to create a backup branch before starting something that may go wrong.
 
-Basically the most common way to rewrite history are _amending_, _rebasing interactively_, and _sqaushing_.
+Basically the most common way to rewrite history are _amending_, _rebasing interactively_, and _squashing_.
 
 ### amending
 
