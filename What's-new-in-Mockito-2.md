@@ -2,6 +2,20 @@
 
 This wiki page contains high level narrative about Mockito 2.x development. Comprehensive, fully automated release notes are automatically generated into a separate document: [Mockito Release Notes](https://github.com/mockito/mockito/blob/release/2.x/doc/release-notes/official.md). We use http://shipkit.org to automatically generate beautiful and informative release notes.
 
+# Mockito 2.25.0
+
+Mockito 2.25.0 had an important feature added for anyone using mockito-inline. In particular anyone using Kotlin (which demands using mockito-inline) and PowerMock (which exasperates the problem even more) will want to add this to all of their test classes to avoid a large memory leak:
+
+```
+/**
+ * See [Memory leak in mockito-inline...](https://github.com/mockito/mockito/issues/1614)
+ */
+@After
+fun clearMocks() {
+    Mockito.framework().clearInlineMocks()
+}
+```
+
 # Mockito 2.10.0
 
 In Summer 2017 we decided that Mockito [should offer better API](https://www.linkedin.com/pulse/mockito-vs-powermock-opinionated-dogmatic-static-mocking-faber) for advanced framework integrations. The new API is not intended for users who want to write unit tests. It is intended for other test tools and mocking frameworks that need to extend or wrap Mockito with custom logic. During the design and implementation process ([#1110](https://github.com/mockito/mockito/issues/1110)) we have improved existing and developed new public API elements.
