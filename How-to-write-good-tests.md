@@ -29,7 +29,7 @@ shy about coding a simple test case for a minor thing. You never know when, why 
 
 One area one could investigate to check the validity of the tests is _mutation testing_ with tools such as [PIT](http://pitest.org/).
 
-#### Don't mock type you don't own!
+#### Don't mock a type you don't own!
 
 _This is not a hard line, but crossing this line may have repercussions! (it most likely will)_
 
@@ -70,8 +70,8 @@ abstract class CustomerCreations {
 
 Mockito is about focusing on interactions between objects, which is the most essential part of _Object Oriented Programming_ (or [messaging](http://c2.com/cgi/wiki?AlanKayOnMessaging)).
 
-#### Read the Growing Object Oriented Software Guided by Tests
+#### Read "Growing Object Oriented Software Guided by Tests"
 
 This [book](http://www.amazon.com/Growing-Object-Oriented-Software-Guided-Tests/dp/0321503627) is a must read. It goes from nothing to a full-featured application. The authors explain many aspects of the development and how to achieve testing at various stages of the project lifecycle.
 
-If unsure about something, there's always a [mailing list](https://groups.google.com/forum/#!forum/growing-object-oriented-software) with a bunch of brilliant guys.
+If unsure about something, there's always a [mailing list](https://groups.google.com/forum/#!forum/growing-object-oriented-software) with a bunch of brilliant folks.
