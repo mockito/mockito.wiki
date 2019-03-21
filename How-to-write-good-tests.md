@@ -19,7 +19,7 @@ In this case, thinking about testing input stimulus / output result helps (`f(in
 Assertions.assertThat(processTemplate("param1", "param2")).isEqualTo("this is 'param1', and this is 'param2'"));
 
 // instead of
-Assertions.assertThat(processTemplate("param1", "param2")).isEqualTo("this is '%s', and this is '%s'", param1, param2));
+Assertions.assertThat(processTemplate("param1", "param2")).isEqualTo(String.format("this is '%s', and this is '%s'", param1, param2));
 ```
 
 #### Cover as much of the range as possible to show positive cases and especially erroneous code paths.
