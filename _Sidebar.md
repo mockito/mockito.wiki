@@ -18,8 +18,7 @@
   * [[Declaring mockito dependency]]
   * [[Using Spies (and Fakes)]]
 
-* [Contributing](https://github.com/mockito/mockito/blob/master/.github/CONTRIBUTING.md
-)
+* [Contributing](https://github.com/mockito/mockito/blob/release/3.x/.github/CONTRIBUTING.md)
   * [Using **git** for
    a pull request](https://github.com/mockito/mockito/wiki/Using-git-to-prepare-your-PR-to-have-a-clean-history)
 
