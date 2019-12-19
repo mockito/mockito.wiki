@@ -1,9 +1,9 @@
 Java mocking is dominated by expect-run-verify libraries like EasyMock or jMock. Mockito offers simpler and more 
 intuitive approach: you ask questions about interactions *after* execution. Using mockito, you can 
-[verify what you want](http://monkeyisland.pl/2008/02/24/can-i-test-what-i-want-please). Using expect-run-verify 
+[verify what you want](https://szczepiq.wordpress.com/2008/02/24/can-i-test-what-i-want-please/). Using expect-run-verify 
 libraries you are often forced to look after irrelevant interactions.
 
-[No expect-run-verify](http://monkeyisland.pl/2008/02/01/deathwish/) also means that Mockito mocks are often *ready* 
+[No expect-run-verify](https://szczepiq.wordpress.com/2008/02/01/deathwish/) also means that Mockito mocks are often *ready* 
 without expensive setup upfront. They aim to be transparent and let the developer to focus on testing selected behavior 
 rather than absorb attention.
 
