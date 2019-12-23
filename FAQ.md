@@ -53,7 +53,7 @@ Please [send us](http://groups.google.com/group/mockito) or a [pull request](htt
 #### Can I mock static methods?
 
 No. Mockito prefers object orientation and dependency injection over static, procedural code that is hard to understand & change.
-If you deal with scary legacy code you can use [JMockit](http://jmockit.org/) or [Powermock](https://github.com/jayway/powermock) to mock static methods. 
+If you deal with scary legacy code you can use [JMockit](http://jmockit.github.io/) or [Powermock](https://github.com/jayway/powermock) to mock static methods. 
 
 #### Can I mock private methods?
 
