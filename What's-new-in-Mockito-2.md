@@ -4,7 +4,7 @@ This wiki page contains high level narrative about Mockito 2.x development. Comp
 
 # Mockito 2.25.0
 
-Mockito 2.25.0 had an important feature added for anyone using mockito-inline. In particular anyone using Kotlin (which demands using mockito-inline) and PowerMock (which exasperates the problem even more) will want to add this to all of their test classes to avoid a large memory leak:
+Mockito 2.25.0 had an important feature added for anyone using mockito-inline. In particular anyone using Kotlin (which demands using mockito-inline) and PowerMock (which exacerbates the problem even more) will want to add this to all of their test classes to avoid a large memory leak:
 
 ```
 /**
