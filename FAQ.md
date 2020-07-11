@@ -21,7 +21,6 @@ found valid cases for them. It's OSS after all, isn't it?
 ###### Mockito 2.x specific limitations
 
 * Requires Java 6+
-* Cannot mock static methods 
 * Cannot mock constructors
 * Cannot mock `equals()`, `hashCode()`. Firstly, you should not mock those methods. Secondly, Mockito defines and depends upon a specific implementation of these methods. Redefining them might break Mockito.
 * Mocking is only possible on VMs that are [supported by Objenesis](https://github.com/easymock/objenesis/blob/2.5/SupportedJVMs.md). Don't worry, most VMs should work just fine.
