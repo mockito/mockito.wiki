@@ -18,10 +18,16 @@ found valid cases for them. It's OSS after all, isn't it?
 
 #### What are the limitations of Mockito 
 
+###### Mockito 3.x specific limitations
+
+* Requires Java 8+
+* Cannot mock constructors
+
 ###### Mockito 2.x specific limitations
 
 * Requires Java 6+
 * Cannot mock constructors
+* Cannot mock static methods
 * Cannot mock `equals()`, `hashCode()`. Firstly, you should not mock those methods. Secondly, Mockito defines and depends upon a specific implementation of these methods. Redefining them might break Mockito.
 * Mocking is only possible on VMs that are [supported by Objenesis](https://github.com/easymock/objenesis/blob/2.5/SupportedJVMs.md). Don't worry, most VMs should work just fine.
 * Spying on real methods where real implementation references outer `Class` via `OuterClass.this` is impossible. Don't worry, this is extremely rare case.
@@ -48,11 +54,6 @@ empty collections or nulls. Refer to javadocs about stubbing to see exactly what
 
 #### Can I have xxxx feature?
 Please [send us](http://groups.google.com/group/mockito) or a [pull request](https://github.com/mockito/mockito/pulls) an example where you need something more than Mockito can offer.
-
-#### Can I mock static methods?
-
-No. Mockito prefers object orientation and dependency injection over static, procedural code that is hard to understand & change.
-If you deal with scary legacy code you can use [JMockit](http://jmockit.github.io/) or [Powermock](https://github.com/jayway/powermock) to mock static methods. 
 
 #### Can I mock private methods?
 
