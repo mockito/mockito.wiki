@@ -30,9 +30,9 @@ That means:
 
 ### Tags
 
-There are two different tags: beta or RC. Beta indicates that the version is directly generated from the master branch of the git repository.
-Beta releases are automatically published whenever we merge a pull request or push a change to the master branch.
+There are two different tags: beta or RC. Beta indicates that the version is directly generated from the release/Y.x branch of the git repository.
+Beta releases are automatically published whenever we merge a pull request or push a change to the release/Y.x branch.
 
-When we deem our master status worthy of a release, we publish a release candidate. The release candidate is scheduled to be officially published
+When we deem our release/Y.x status worthy of a release, we publish a release candidate. The release candidate is scheduled to be officially published
 in the official release a while later. There will be no breaking changes between a release candidate and its equivalent official release.
 The only changes will include bug fixes or small updates. No additional features will be included.
