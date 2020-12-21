@@ -3,7 +3,7 @@ on "mockito-core" library using your favorite build system.
 With [Gradle](http://gradle.org) one can do:
 
     repositories { jcenter() }
-    dependencies { testCompile "org.mockito:mockito-core:1.+" }
+    dependencies { testImplementation "org.mockito:mockito-core:1.+" }
 
 Maven users can declare a [dependency on mockito-core](https://search.maven.org/search?q=g:org.mockito%20a:mockito-core).
 Mockito is automatically published to [Bintray's jcenter](http://jcenter.bintray.com/org/mockito/mockito-core)
