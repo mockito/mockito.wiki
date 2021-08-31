@@ -22,6 +22,8 @@ found valid cases for them. It's OSS after all, isn't it?
 
 * Requires Java 8+
 * Cannot mock constructors
+(support mocking object construction since 3.5.0, https://javadoc.io/static/org.mockito/mockito-core/3.12.4/org/mockito/Mockito.html#49）
+
 
 ###### Mockito 2.x specific limitations
 
