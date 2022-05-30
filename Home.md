@@ -82,5 +82,6 @@ then(seats).should().book(Seat.in(SECOND_CLASS));
 * If you have questions, please read our [[FAQ]] Hello, world!
 * [Read the features and motivation](Features-And-Motivations)
 * Want to contribute, read [this](https://github.com/mockito/mockito/blob/master/.github/CONTRIBUTING.md)
+* Want to find online courses, visit [this](https://skillcombo.com/topic/mockito/)
 * [[License]]
 * [[Related Projects]]
