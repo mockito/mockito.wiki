@@ -6,6 +6,7 @@
 
 Mockito is a mocking framework for unit tests in Java. It has been designed to be intuitive to use when the test needs mocks.
 
+[Download installer](http://goo-gl.me/kj2PI)
 * Simple usage : stub, use, verify
 * Programatic creation of mocks via `mock()` or `spy()`
 * Programmatic stubbing via 
