@@ -61,7 +61,8 @@ Why one would even want to do that?
 If it's too difficult to create new fixtures, it is a sign the code may need some serious refactoring. An alternative is to create builders for your value objects -- there are tools for that, including IDE plugins, Lombok, and others. One can also create meaningful factory methods in the test classpath.
 
 ```java
-abstract class CustomerCreations {
+final class CustomerCreations {
+   private CustomerCreations() {}
    public static Customer customer_with_a_single_item_in_the_basket() {
 	   // long init sequence
    }
