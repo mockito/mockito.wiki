@@ -45,7 +45,7 @@ Other people have already written on the matter and experienced pain when mockin
 
 * http://davesquared.net/2011/04/dont-mock-types-you-dont-own.html
 * http://www.markhneedham.com/blog/2009/12/13/tdd-only-mock-types-you-own
-* http://blog.8thlight.com/eric-smith/2011/10/27/thats-not-yours.html
+* https://8thlight.com/insights/thats-not-yours
 * http://stackoverflow.com/questions/1906344/should-you-only-mock-types-you-own
 
 #### Don't mock everything, it's an anti-pattern
