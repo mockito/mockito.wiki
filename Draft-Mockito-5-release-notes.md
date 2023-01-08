@@ -88,10 +88,12 @@ However, if you want to match on an `String[]` (and thus match all its arguments
 Mockito.when(good.call(Mockito.any(String.class))).thenReturn(1L);
 // Matches invocations to `Long call(String... values);`
 Mockito.when(good.call(Mockito.any(String[].class))).thenReturn(1L);
+// Matches invocations to `Long call(String... values);` with exactly 2 arguments
+Mockito.when(good.call(Mockito.any(String.class), Mockito.any(String.class))).thenReturn(1L);
 ```
 
 Therefore, if you want to match 0 or more arguments, use `any(String[].class)`.
-If you want to only match 1 argument, use `any(String.class)`.
+If you want to match an exact number of arguments, use `any(String.class)` (and specify as many `any` matchers as arguments you want to match on).
 
 In a similar fashion, the behavior of `ArgumentCaptor.forClass` has changed as well.
 If you want to capture all arguments, use an `ArgumentCaptor` for `String[]`, otherwise `String`:
