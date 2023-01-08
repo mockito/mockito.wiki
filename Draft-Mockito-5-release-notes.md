@@ -14,6 +14,8 @@ As a comparison, the subclass mockmaker generates "real" subclasses of mocks, to
 While the approaches are similar, the inline mockmaker avoids certain restrictions that the JDK imposes.
 For example, it does not violate module boundaries (introduced in JDK 9, but more heavily used in JDK 17) and avoids the leaking of the creation of the subclass.
 
+Massive thanks to community member [@reta](https://github.com/reta) who implemented this change.
+
 ### When should I still be using the subclass mockmaker?
 
 There are legitimate remaining use cases for the subclass mockmaker.
@@ -33,6 +35,8 @@ Lately we have been running into more and more JDK 8 breakages.
 Additionally, while we want to support the newest JDK API's, our current solution to support both JDK 8 and newer versions causes [issues with the `SecurityManager`](https://github.com/mockito/mockito/issues/2798).
 Since we want Mockito to work on the newest version and more and more businesses adopting JDK 11, we have decided to make the switch as well.
 
+Massive thanks to community member [@reta](https://github.com/reta) who implemented this change.
+
 ### What should I do if I still run JDK 8?
 
 For JDK 8 and below, you can keep on using Mockito 4.
@@ -47,10 +51,12 @@ The interface allows you to define a custom matcher, which you can pass into met
 One major shortcoming of the `ArgumentMatcher` was the lack of varargs support.
 There were many, many issues filed related to varargs and Mockito unable to handle them.
 
-Community member @big-andy-coates put in a lot of effort to come up with an appropriate solution, including fully implementing and comparing 2 approaches.
+Community member [@big-andy-coates](https://github.com/big-andy-coates) put in a lot of effort to come up with an appropriate solution, including fully implementing and comparing 2 approaches.
 Ultimately, we decided that introducing a new `type()` method on `ArgumentMatcher` is the best solution.
 As a result, it is now possible to update your custom matchers to implement varargs support, if you so desire.
 Note that `ArgumentMatcher` is still a `@FunctionalInterface` and can therefore still be written as a lambda.
+
+Massive thanks to community member [@big-andy-coates](https://github.com/big-andy-coates) who implemented this change.
 
 ### What is the effect of this new method?
 
