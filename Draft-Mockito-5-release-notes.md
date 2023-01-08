@@ -2,15 +2,15 @@ These release notes will be put on the GitHub release, similar to what we did wi
 
 # Mockito 5: prepare for future JDK versions
 
-For a while now, we have seen an increase in problems/incompatibilities with recent versions of the JDK.
+For a while now, we have seen an increase in problems/incompatibilities with recent versions of the JDK due to our usage of JVM-internal API.
 Most notably, JDK 17 made some changes which are incompatible with the current subclass mockmaker.
 Therefore, to prepare for the future of JDK, we are making some core changes to ensure Mockito keeps on working.
 
 ## Switch the default mockmaker to `mockito-inline`
 
 Back in Mockito 2.7.6, we published a new mockmaker based on the "inline bytecode" principle.
-This mockmaker creates mocks by generating bytecode equivalent to the original class and in its method implementations hooks into the normal Mockito machinery.
-As a comparison, the subclass mockmaker generates "real" subclasses of mocks, to mimic the same behavior.
+This mockmaker creates mocks manipulating bytecode equivalent within the original class such that its method implementations hook into the normal Mockito machinery.
+As a comparison, the subclass mockmaker generates "real" subclasses for mocks, to mimic the same behavior.
 While the approaches are similar, the inline mockmaker avoids certain restrictions that the JDK imposes.
 For example, it does not violate module boundaries (introduced in JDK 9, but more heavily used in JDK 17) and avoids the leaking of the creation of the subclass.
 
@@ -19,7 +19,7 @@ Massive thanks to community member [@reta](https://github.com/reta) who implemen
 ### When should I still be using the subclass mockmaker?
 
 There are legitimate remaining use cases for the subclass mockmaker.
-For example, on the Graal VM, the inline mockmaker will not work and the subclass mockmaker is the appropriate choice.
+For example, on the Graal VM's native image, the inline mockmaker will not work and the subclass mockmaker is the appropriate choice.
 Additionally, if you would like to avoid mocking final classes, using the subclass mockmaker is a possibibility.
 Note however that if you solely want to use the subclass mockmaker to avoid mocking final, you will run into the above mentioned issues on JDK 17+.
 We want to leave this choice up to our users, which is why we will keep on supporting the subclass mockmaker.
