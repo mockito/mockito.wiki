@@ -60,36 +60,45 @@ Massive thanks to community member [@big-andy-coates](https://github.com/big-and
 
 ### What is the effect of this new method?
 
-Previously, there were various stubbing scenarios that were unable to be declared with Mockito.
-For example, imagine you want to match exactly 2 `String`s passed into a method that accepts varargs.
-Since Mockito did not know whether you wanted to match the whole array or the individual arguments, when you specified a matcher it would always opt to match the fully array:
+For varargs methods, there was previously a way to only match zero arguments, or two or more arguments, by using the exact number of matchers, i.e.
 
 ```java
-Mockito.when(good.call(Mockito.any(String.class))).thenReturn(1L);
-good.call("First String", "Second String");
+long call(String... args);
+
+// Will match calls with exactly zero arguments:
+when(mock.call()).thenReturn(0L);
+
+// Will match calls with exactly two arguments:
+when(mock.call(any(), any())).thenReturn(0L);
 ```
 
-The above would match, as `any` would be marked as "can handle varargs" and thus change its behavior depending on whether it was used in a position that would accept varargs.
-However, this would cause problems when there was another overload method (which is legal in JDK 8+) that only accepts a single argument:
+But following the pattern to match exactly one argument:
 
 ```java
-    // Can never match on this, as Mockito always would use an `Array` if there is a varargs method
-    Long call(String value);
-    // Mockito would always choose this one
-    Long call(String... values);
+when(mock.call(any())).thenReturn(0L);
 ```
 
-Now, with the new `type()` method, the internal implementation of `any()` can differentiate between the two.
-If you want to match on a single `String`, you can pass in its type like you would before.
-However, if you want to match on an `String[]` (and thus match all its arguments), you can do so too:
+doesn't work, as `any` is "vararg aware", so Mockito matched the `any` against _each element_ of the varargs parameter, meaning it will match any number of arguments, i.e. the above would of matched all of these:
 
 ```java
-// Matches invocations to `Long call(String value);`
-Mockito.when(good.call(Mockito.any(String.class))).thenReturn(1L);
-// Matches invocations to `Long call(String... values);`
-Mockito.when(good.call(Mockito.any(String[].class))).thenReturn(1L);
-// Matches invocations to `Long call(String... values);` with exactly 2 arguments
-Mockito.when(good.call(Mockito.any(String.class), Mockito.any(String.class))).thenReturn(1L);
+mock.call();
+mock.call("a");
+mock.call("a", "b");
+```
+
+With the new `type` method, it's now possible to differentiate matching calls with any exact number of arguments, or to match any number of arguments.
+
+```java
+// Match any number of arguments:
+when(mock.call(any(String[].class))).thenReturn(1L);
+// Match invocations with no arguments:
+when(mock.call()).thenReturn(1L);
+// Match invocations with exactly one argument:
+when(mock.call(any())).thenReturn(1L);
+// Alternative to match invocations with exactly one argument:
+when(mock.call(any(String.class))).thenReturn(1L);
+// Match invocations with exactly two arguments:
+when(mock.call(any(), any())).thenReturn(1L);
 ```
 
 Therefore, if you want to match 0 or more arguments, use `any(String[].class)`.
