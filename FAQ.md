@@ -3,7 +3,7 @@
 Mockito is a mocking framework for Java.
 Mockito allows convenient creation of substitutes of real objects for testing purposes.
 Enjoy clean tests with mock objects, improved TDD experience and beautiful mocking API.
-See the [main page](http://mockito.org) or [examples](http://javadoc.io/page/org.mockito/mockito-core/latest/org/mockito/Mockito.html) for more.
+See the [main page](http://mockito.org) or [main documentation](https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html) for more.
 
 #### Is it really a mocking framework?
 
@@ -22,7 +22,7 @@ found valid cases for them. It's OSS after all, isn't it?
 
 * Requires Java 8+
 * Cannot mock constructors
-( support mocking object construction since 3.5.0, see https://javadoc.io/static/org.mockito/mockito-core/3.12.4/org/mockito/Mockito.html#49 ）
+( support mocking object construction since 3.5.0, see [Mockito documentation](https://javadoc.io/static/org.mockito/mockito-core/5.17.0/org.mockito/org/mockito/Mockito.html#49))
 
 
 ###### Mockito 2.x specific limitations
@@ -139,7 +139,7 @@ The reason is that detecting unfinished stubbing wouldn't work if we allow above
 
 This sort of stubbing, e.g. mock to return mock, to return mock, etc. should be used very sporadically, *ideally never*. It clearly points out 
 violation of the [Law of Demeter](http://en.wikipedia.org/wiki/Law_of_Demeter). You don't want to mess with Demeter. Since you have been warned 
-check out Mockito [deep stubs](http://www.javadoc.io/page/org.mockito/mockito-core/latest/org/mockito/Mockito.html#RETURNS_DEEP_STUBS).
+check out Mockito [deep stubs](https://javadoc.io/static/org.mockito/mockito-core/5.17.0/org.mockito/org/mockito/Mockito.html#RETURNS_DEEP_STUBS).
 
 #### Why this FAQ doesn't have answers to my questions?
 
