@@ -4,6 +4,11 @@ Give some love to the test code by following some _opinionated_ principles:
 
 #### Keep the testing code compact and readable
 
+
+
+
+
+
 To do that, apply **merciless refactoring**, just as one should do for production code. Otherwise letting things rot will be like _creating_ the dreaded _legacy code_ on the test side. 
 If tests cannot be easily refactored, then the production code will be hard to refactor as well, leading to legacy production code. Always follow the route of the brave **refactorer**.
  
