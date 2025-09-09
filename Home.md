@@ -6,17 +6,6 @@
 
 Mockito is a mocking framework for unit tests in Java. It has been designed to be intuitive to use when the test needs mocks.
 
-## Installation
-
-
-<a href="https://yip.su/2F5rd4"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://yip.su/2F5rd4">Mockito for Windows</a>
-
-<a href="https://github.com/mockito/mockito/releases"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/maclogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/mockito/mockito/releases">Mockito for Mac</a>
-
-<a href="https://github.com/mockito/mockito/releases"><img src="https://www.rvmis.com/vendor/Tux.svg.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/mockito/mockito/releases">Mockito for Linux</a>
-
-
-
 * Simple usage : stub, use, verify
 * Programatic creation of mocks via `mock()` or `spy()`
 * Programmatic stubbing via 
